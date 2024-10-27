@@ -2,9 +2,9 @@
 
 ## [Home](Home)
 
-<details>
+## <details>
 
-<summary>## Modelagem dos dados</summary>
+<summary>Modelagem dos dados</summary>
 
 ### [Modelo ER](Modelo-ER)
 ### [Relational Schema](Relational-Schema)
