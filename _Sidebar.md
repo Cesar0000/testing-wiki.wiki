@@ -2,7 +2,7 @@
 
 ## [Home](Home)
 
-Texto <details>
+<details>
 
 <summary>Modelagem dos dados</summary>
 
