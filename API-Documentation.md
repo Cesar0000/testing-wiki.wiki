@@ -1,6 +1,6 @@
 # Endpoints
 
-A seguir cada endpoint é descrito em detalhes. Os endpoints estão organizados em categorias correspondentes ao funcionalidades da API. Dar mais detalhes de como os endpoints estão estruturados e explicar se necessário alguma sintaxe ou informação que estamos usando nas descrições dos endpoints.
+A seguir cada endpoint é descrito em detalhes. Os endpoints estão organizados em categorias correspondentes as funcionalidades da API. Dar mais detalhes de como os endpoints estão estruturados e explicar se necessário alguma sintaxe ou informação que estamos usando nas descrições dos endpoints.
 
 ## Create User
 
