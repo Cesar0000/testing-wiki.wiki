@@ -3,93 +3,9 @@ A seguir cada endpoint é descrito em detalhes. Os endpoints estão organizados 
 ## List of Endpoints
 
 - Accounts
-  - Create Account
-  - Delete Account
-  - Edit Account
-- Movie Lists
-  - Create Movie List
-
-## Name of the Endpoint
-
-### Path
-
-POST path/to/resource
-
-### Description
-
-This endpoint creates a new user for the application
-
-### Parameters
-
-#### Path Parameters
-
-| Paremeter | Type | Required | Description |
-| :---: | :---: | :---: | :---: |
-| `name` | `string` | `yes` | Nome do novo usuário |
-
-#### Query Parameters
-
-| Paremeter | Type | Required | Description |
-| :---: | :---: | :---: | :---: |
-| `name` | `string` | `yes` | Nome do novo usuário |
-
-#### Header Parameters
-
-| Paremeter | Type | Required | Description |
-| :---: | :---: | :---: | :---: |
-| `name` | `string` | `yes` | Nome do novo usuário |
-
-### Request Body
-
-#### Content-Type
-
-`text/csv`
-
-#### Example JSON
-
-```json
-{
-  "name": "type and example value",
-  "email": "type and example value"
-}
-```
-
-### Response
-
-#### Success Response
-
-- Status code: 401
-- Description: Description of a successful response
-
-##### Example JSON
-
-```json
-{
-  "status": "1"
-}
-```
-
-#### Error Responses
-
-| Status Code | Description |
-| :---: | :---: |
-| 500 | Um erro ocorreu ao acessar o banco de dados |
-
-##### Example JSON
-
-```json
-{
-  "error": {
-    "message": "Mensagem de erro",
-    "code": "Código de erro"
-  }
-}
-```
-
-### Notes
-
-1. sadlfkjaslçdf
-2. çlasdkjfaslçdkf
+  - [Create Account](#create-account)
+  - [Delete Account](#delete-account)
+  - [Acessar perfil de uma conta](#acessar-perfil-de-uma-conta)
 
 ## Criar conta
 
@@ -103,7 +19,7 @@ This endpoint creates a new user for the application
 
 ### Descrição
 
-Cria uma nova conta com as informações fornecidas. Utilize esse endpoint quando um usuário deseja se registrar.
+Esse endpoint permite que uma nova conta seja criada. O objetivo desse endpoint é possibilitar o registro de novos usuários na aplicação.
 
 ### Request Body
 
@@ -119,11 +35,11 @@ O corpo da requisição deve conter as informações necessárias para a criaç�
 
 ```json
 {
-  "username": "type and example value",
-  "email": "type and example value",
-  "password": "",
-  "personal_name": "",
-  "bio": ""
+  "username": "cthulhu002",
+  "email": "example@gmail.com",
+  "password": "4h8d2l0g",
+  "personal_name": "José Antônio",
+  "bio": "Estudante de Farmácia\n24 anos"
 }
 ```
 
@@ -143,8 +59,6 @@ O corpo da requisição deve conter as informações necessárias para a criaç�
 - Primeiro critério
 - Segundo critério
 
-A string vazia pode ser passada para `personal_name` e `bio`. Eles serão tratados como inexistentes.
-
 ## Excluir conta
 
 ### Método HTTP
@@ -159,6 +73,38 @@ A string vazia pode ser passada para `personal_name` e `bio`. Eles serão tratad
 
 Deleting a user will also delete all related posts and comments.
 
+## Acessar perfil de uma conta
+
+## Acessar configurações da conta
+
+## Editar configurações da conta
+
+## Seguir conta
+
+## Deixar de seguir conta
+
+## Acessar seguidores da conta
+
+## Acessar contas seguidas pela conta
+
+## Acessar filmes curtidos por uma conta
+
+## Acessar filmes assistidos por uma conta
+
+## Acessar avaliações de uma conta
+
+## Acessar avaliações curtidas por uma conta
+
+## Acessar comentários em avaliações de uma conta
+
+
+
+
+
+
+
+
+
 ### Criar comentário em uma avaliação
 
 #### Descrição
@@ -166,3 +112,5 @@ Deleting a user will also delete all related posts and comments.
 To create a comment, first retrieve the post ID with /posts, then use the ID here to add a comment.
 
 ## Verificar username
+
+## Log in
