@@ -1,6 +1,8 @@
 # Endpoints
 
-Neste documento os endpoints implementados na aplicação são documentados.
+Neste documento...
+
+Explicar a estrutura do documento. Parâmetros em caminhos da URL são sempre obrigatórios e parâmetros da query string são sempre opcionais.
 
 # Lista de endpoints
 
@@ -9,17 +11,17 @@ Neste documento os endpoints implementados na aplicação são documentados.
 - [Contas](#contas)
   - [Criar conta](#criar-conta)
   - [Excluir conta](#excluir-conta)
-  - [Obter perfil de uma conta](#obter-perfil-de-uma-conta)
-  - [Obter configurações da conta](#obter-configurações-da-conta)
-  - [Editar configurações da conta](#editar-configurações-da-conta)
+  - [Obter informações de uma conta](#obter-informações-de-uma-conta)
+  - [Obter configurações de uma conta](#obter-configurações-de-uma-conta)
+  - [Editar configurações de uma conta](#editar-configurações-de-uma-conta)
   - [Seguir conta](#seguir-conta)
   - [Deixar de seguir conta](#deixar-de-seguir-conta)
-  - [Obter seguidores da conta](#obter-seguidores-da-conta)
-  - [Obter contas seguidas pela conta](#obter-contas-seguidas-pela-conta)
+  - [Obter contas seguidas por uma conta](#obter-contas-seguidas-por-uma-conta)
+  - [Obter seguidores de uma conta](#obter-seguidores-de-uma-conta)
   - [Obter filmes curtidos por uma conta](#obter-filmes-curtidos-por-uma-conta)
   - [Obter filmes assistidos por uma conta](#obter-filmes-assistidos-por-uma-conta)
   - [Obter avaliações curtidas por uma conta](#obter-avaliações-curtidas-por-uma-conta)
-  - [Obter comentários da conta em avaliações](#obter-comentários-da-conta-em-avaliações)
+  - [Obter comentários de uma conta em avaliações](#obter-comentários-de-uma-conta-em-avaliações)
 - [Busca](#busca)
   - [Buscar filmes por título](#buscar-filmes-por-título)
   - [Buscar filmes por filtros](#buscar-filmes-por-filtros)
@@ -33,7 +35,7 @@ Neste documento os endpoints implementados na aplicação são documentados.
   - [Excluir lista de filmes](#excluir-lista-de-filmes)
   - [Obter configurações de uma lista de filmes](#obter-configurações-de-uma-lista-de-filmes)
   - [Editar configurações de uma lista de filmes](#editar-configurações-de-uma-lista-de-filmes)
-  - [## Obter listas de filmes de uma conta](#obter-listas-de-filmes-de-uma-conta)
+  - [Obter listas de filmes de uma conta](#obter-listas-de-filmes-de-uma-conta)
   - [Obter informações de uma lista de filmes](#obter-informações-de-uma-lista-de-filmes)
   - [Adicionar entrada a uma lista de filmes](#adicionar-entrada-a-uma-lista-de-filmes)
   - [Remover entrada de uma lista de filmes](#remover-entrada-de-uma-lista-de-filmes)
@@ -74,6 +76,8 @@ Nesta seção...
 
 ## Obter token de autentificação
 
+<!-- Ver como vai funcionar o sistema de autentificação -->
+
 # Contas
 
 Nesta seção...
@@ -90,7 +94,7 @@ Nesta seção...
 
 ### Descrição
 
-Esse endpoint permite que uma nova conta seja criada.
+Esse endpoint cria uma nova conta na aplicação e retorna o id da conta criada. Novos usuários são registrados através desse endpoint.
 
 ### Request Body
 
@@ -100,35 +104,33 @@ Esse endpoint permite que uma nova conta seja criada.
 
 #### Descrição
 
-O corpo da requisição deve conter as informações necessárias para a criação da nova conta.
+O corpo da requisição **deve** conter as informações necessárias para a criação da nova conta.
+
+#### Conteúdo
+
+| Parâmetro | Descrição | Opcional | Valores Permitidos |
+| :---: | :--- | :---: | :--- |
+| `username` | Username da nova conta. | `não` | Qualquer `string`, exceto a `string` vazia, que forme um username único. |
+| `email` | Endereço de e-mail da nova conta. | `não` | Qualquer `string` que corresponda a uma enderço de e-mail válido. |
+| `password` | Senha da nova conta. | `não` | Qualquer `string` que satisfaça os critérios descritos abaixo. |
+| `personalName` | Nome do usuário. | `sim` | Qualquer `string` ou o valor `null`. `""`, `null` ou a ausência do parâmetro indicam que a conta não possui um nome para o usuário. |
+| `bio` | Biografia do usuário. | `sim` | Qualquer `string` ou o valor `null`. `""`, `null` ou a ausência do parâmetro indicam que a conta não possui uma bio. |
+
+`password` precisa satisfazer os seguintes critérios:
+- Primeiro critério
+- Segundo critério
 
 #### Exemplo
 
 ```json
 {
   "username": "cthulhu002",
-  "email": "example@gmail.com",
+  "email": "exemplo@gmail.com",
   "password": "4h8d2l0g",
-  "personal_name": "Júlio",
+  "personalName": "Júlio",
   "bio": "Estudante de engenharia\n24 anos"
 }
 ```
-
-#### Detalhes
-
-| Membro | Valor | Opcional | Descrição |
-| :---: | :---: | :---: | :--- |
-| `username` | `string` | `não` | Username da nova conta |
-| `email` | `string` | `não` | Endereço de e-mail da nova conta |
-| `password` | `string` | `não` | Senha da nova conta |
-| `personal_name` | `string`, `null` | `sim` | Nome do usuário |
-| `bio` | `string`, `null` | `sim` | Uma curta biografia do usuário |
-
-`username` precisa ser uma string única. A string vazia não é um valor válido.
-
-`password` precisa atender aos seguintes critérios:
-- Primeiro critério
-- Segundo critério
 
 ## Excluir conta
 
@@ -138,27 +140,27 @@ O corpo da requisição deve conter as informações necessárias para a criaç�
 
 ### Caminho da URL
 
-`/accounts/{account_id}`
+`/accounts/{accountId}`
 
 ### Descrição
 
-Esse endpoint permite que uma conta existente seja excluída. Ao deletar uma conta todas as informações relacionadas a ela também serão excluídas.
+Esse endpoint exclui uma conta existente na aplicação. Ao excluir uma conta todas as informações relacionadas a ela também serão excluídas.
 
 ### Parâmetros
 
 #### Caminho da URL
 
-| Parâmetro | Valor | Opcional | Descrição |
-| :---: | :---: | :---: | :---: |
-| `account_id` | valor | `não` | Id da conta que será excluída |
+| Parâmetro | Descrição | Valores Permitidos |
+| :---: | :--- | :--- |
+| `accountId` | Id da conta alvo. | Qualquer string em tal formato que identifique uma conta existente. |
 
 #### HTTP Headers
 
-| Parâmetro | Valor | Opcional | Descrição |
-| :---: | :---: | :---: | :---: |
-| `authorization` | valor | `nâo` | JWT token |
+| Parâmetro | Opcional | Valores Permitidos |
+| :---: | :---: | :--- |
+| `authorization` | `não` | ... |
 
-## Obter perfil de uma conta
+## Obter informações de uma conta
 
 ### Método HTTP
 
@@ -166,21 +168,21 @@ Esse endpoint permite que uma conta existente seja excluída. Ao deletar uma con
 
 ### Caminho da URL
 
-`/accounts/{account_id}`
+`/accounts/{accountId}`
 
 ### Descrição
 
-Esse endpoint permite obter o perfil de uma conta. O perfil são as informações públicas do perfil que qualquer usuário pode acessar.
+Esse endpoint retorna informações públicas sobre uma conta.
 
-### Parâmtros
+### Parâmetros
 
 #### Caminho da URL
 
-| Parâmetro | Valor | Opcional | Descrição |
-| :---: | :---: | :---: | :---: |
-| `account_id` | valor | `não` | Id da conta a qual o perfil pertence |
+| Parâmetro | Descrição | Valores Permitidos |
+| :---: | :--- | :--- |
+| `accountId` | Id da conta alvo. | Qualquer string em tal formato que identifique uma conta existente. |
 
-## Obter configurações da conta
+## Obter configurações de uma conta
 
 ### Método HTTP
 
@@ -188,27 +190,27 @@ Esse endpoint permite obter o perfil de uma conta. O perfil são as informaçõe
 
 ### Caminho da URL
 
-`/accounts/{account_id}/conf`
+`/accounts/{accountId}/conf`
 
 ### Descrição
 
-Esse endpoint permite obter as configurações de uma conta.
+Esse endpoint retorna os valores atuais das configurações de uma conta.
 
 ### Parâmetros
 
 #### Caminho da URL
 
-| Parâmetro | Valor | Opcional | Descrição |
-| :---: | :---: | :---: | :---: |
-| `account_id` | valor | `não` | Id da conta a qual as configurações pertencem |
+| Parâmetro | Descrição | Valores Permitidos |
+| :---: | :--- | :--- |
+| `accountId` | Id da conta alvo. | Qualquer string em tal formato que identifique uma conta existente. |
 
 #### HTTP Headers
 
-| Parâmetro | Valor | Opcional | Descrição |
-| :---: | :---: | :---: | :---: |
-| `authorization` | valor | `nâo` | JWT token |
+| Parâmetro | Opcional | Valores Permitidos |
+| :---: | :---: | :--- |
+| `authorization` | `não` | ... |
 
-## Editar configurações da conta
+## Editar configurações de uma conta
 
 ### Método HTTP
 
@@ -216,25 +218,25 @@ Esse endpoint permite obter as configurações de uma conta.
 
 ### Caminho da URL
 
-`/accounts/{account_id}/conf`
+`/accounts/{accountId}/conf`
 
 ### Descrição
 
-Esse endpoint permite editar as configurações de uma conta. Mais de uma configuração da conta pode ser alterada nas mesma requisição. 
+Esse endpoint altera os valores atuais das configurações de uma conta.
 
 ### Parâmetros
 
 #### Caminho da URL
 
-| Parâmetro | Valor | Opcional | Descrição |
-| :---: | :---: | :---: | :---: |
-| `account_id` | valor | `não` | Id da conta a qual as configurações pertencem |
+| Parâmetro | Descrição | Valores Permitidos |
+| :---: | :--- | :--- |
+| `accountId` | Id da conta alvo. | Qualquer string em tal formato que identifique uma conta existente. |
 
 #### HTTP Headers
 
-| Parâmetro | Valor | Opcional | Descrição |
-| :---: | :---: | :---: | :---: |
-| `authorization` | valor | `nâo` | JWT token |
+| Parâmetro | Opcional | Valores Permitidos |
+| :---: | :---: | :--- |
+| `authorization` | `não` | ... |
 
 ### Request Body
 
@@ -244,25 +246,36 @@ Esse endpoint permite editar as configurações de uma conta. Mais de uma config
 
 #### Descrição
 
-O corpo da requisição deve conter os novos valores para as configurações da conta.
+O corpo da requisição **deve** conter os novos valores para as configurações da conta.
+
+#### Conteúdo
+
+| Parâmetro | Descrição | Opcional | Valores Permitidos |
+| :---: | :--- | :---: | :--- |
+| `email` | Novo endereço de e-mail. | `sim` | Qualquer `string` que corresponda a uma enderço de e-mail válido. |
+| `password` | Parâmetro para a alteração da senha da conta. | `sim` | `object` contento a senha atual e a nova senha. |
+| `password.currentPassword` | Senha atual da conta. | `sim` | `string` correspondente a senha atual da conta. |
+| `password.newPassword` | Nova senha da conta. | `sim` | Qualquer `string` que satisfaça os critérios descritos abaixo. |
+| `personalName` | Novo nome do usuário. | `sim` | Qualquer `string` ou o valor `null`. `""` ou `null` apagam o nome antigo e deixam a conta sem um nome para o usuário. |
+| `bio` | Nova biografia do usuário. | `sim` | Qualquer `string` ou o valor `null`. `""` ou `null` apagam a antiga biografia e deixam a conta sem uma biografia. |
+
+`password.newPassword` precisa satisfazer os seguintes critérios:
+- Primeiro critério
+- Segundo critério
 
 #### Exemplo
 
 ```json
 {
-  "email": "example2@gmail.com",
-  "personal_name": "Jhon Doe",
-  "bio": "Estudante de engenharia\n24 anos\nPai do Fernando"
+  "email": "new@gmail.com",
+  "password": {
+    "currentPassword": "4h8d2l0g",
+    "newPassword": "2k34s9dfsf"
+  },
+  "personalName": "Júlio César",
+  "bio": "Estudante de engenharia\n24 anos\nCasado"
 }
 ```
-
-#### Detalhes
-
-| Membro | Valor | Opcional | Descrição |
-| :---: | :---: | :---: | :--- |
-| `email` | `string`, `null` | `sim` | Novo endereço de e-mail |
-| `personal_name` | `string`, `null` | `sim` | Novo nome |
-| `bio` | `string`, `null` | `sim` | Nova biografia |
 
 ## Seguir conta
 
@@ -272,25 +285,25 @@ O corpo da requisição deve conter os novos valores para as configurações da 
 
 ### Caminho da URL
 
-`/accounts/{account_id}/following`
+`/accounts/{accountId}/following`
 
 ### Descrição
 
-Esse endpoint permite que uma conta começe a seguir outra conta.
+Esse endpoint adiciona uma conta à lista de contas seguidas por uma determinada conta.
 
 ### Parâmetros
 
 #### Caminho da URL
 
-| Parâmetro | Valor | Opcional | Descrição |
-| :---: | :---: | :---: | :---: |
-| `account_id` | valor | `não` | Id da conta seguidora |
+| Parâmetro | Descrição | Valores Permitidos |
+| :---: | :--- | :--- |
+| `accountId` | Id da conta alvo. | Qualquer string em tal formato que identifique uma conta existente. |
 
 #### HTTP Headers
 
-| Parâmetro | Valor | Opcional | Descrição |
-| :---: | :---: | :---: | :---: |
-| `authorization` | valor | `nâo` | JWT token |
+| Parâmetro | Opcional | Valores Permitidos |
+| :---: | :---: | :--- |
+| `authorization` | `não` | ... |
 
 ### Request Body
 
@@ -300,21 +313,21 @@ Esse endpoint permite que uma conta começe a seguir outra conta.
 
 #### Descrição
 
-O corpo da requisição deve conter o id da conta que será seguida.
+O corpo da requisição **deve** conter o id da conta que será adicionada a lista de contas seguidas.
+
+#### Conteúdo
+
+| Parâmetro | Descrição | Opcional | Valores Permitidos |
+| :---: | :--- | :---: | :--- |
+| `accountId` | Id da conta que será seguida. | `não` | ... |
 
 #### Exemplo
 
 ```json
 {
-  "account_to_follow_id": "asdçlfkjasd"
+  "accountId": "1234123412"
 }
 ```
-
-#### Detalhes
-
-| Membro | Valor | Opcional | Descrição |
-| :---: | :---: | :---: | :--- |
-| `account_to_follow_id` | `string` | `não` | Id da conta que será seguida |
 
 ## Deixar de seguir conta
 
@@ -324,50 +337,30 @@ O corpo da requisição deve conter o id da conta que será seguida.
 
 ### Caminho da URL
 
-`/accounts/{account_id}/following/{followed_account_id}`
+`/accounts/{accountId}/following/{followedAccountId}`
 
 #### Descrição
 
-Esse endpoint permite que uma conta deixe de seguir uma outra conta.
+Esse endpoint retira uma conta da lista de contas seguidas por uma determinada conta.
 
 ### Parâmetros
 
 #### Caminho da URL
 
-| Parâmetro | Valor | Opcional | Descrição |
-| :---: | :---: | :---: | :---: |
-| `account_id` | valor | `não` | Id da conta seguidora |
-| `followed_account_id` | valor | `não` | Id da conta que está sendo seguida |
+#### Caminho da URL
+
+| Parâmetro | Descrição | Valores Permitidos |
+| :---: | :--- | :--- |
+| `accountId` | Id da conta alvo. | Qualquer string em tal formato que identifique uma conta existente. |
+| `followedAccountId` | Id da conta seguida. | Qualquer string em tal formato que identifique uma conta existente. |
 
 #### HTTP Headers
 
-| Parâmetro | Valor | Opcional | Descrição |
-| :---: | :---: | :---: | :---: |
-| `authorization` | valor | `nâo` | JWT token |
+| Parâmetro | Opcional | Valores Permitidos |
+| :---: | :---: | :--- |
+| `authorization` | `não` | ... |
 
-## Obter seguidores da conta
-
-### Método HTTP
-
-`GET`
-
-### Caminho da URL
-
-`/accounts/{account_id}/followers`
-
-### Descrição
-
-Esse endpoint permite obter a lista de contas que seguem uma determinada conta. Qualquer usuário pode acessar essa lista.
-
-### Parâmetros
-
-#### Caminho da URL
-
-| Parâmetro | Valor | Opcional | Descrição |
-| :---: | :---: | :---: | :---: |
-| `account_id` | valor | `não` | Id da conta |
-
-## Obter contas seguidas pela conta
+## Obter contas seguidas por uma conta
 
 ### Método HTTP
 
@@ -375,19 +368,41 @@ Esse endpoint permite obter a lista de contas que seguem uma determinada conta. 
 
 ### Caminho da URL
 
-`/accounts/{account_id}/following`
+`/accounts/{accountId}/following`
 
 ### Descrição
 
-Esse endpoint permite obter a lista de contas que uma determinada conta segue. Qualquer usuário pode acessar essa lista.
+Esse endpoint retorna a lista de contas seguidas por uma determinada conta.
 
 ### Parâmetros
 
 #### Caminho da URL
 
-| Parâmetro | Valor | Opcional | Descrição |
-| :---: | :---: | :---: | :---: |
-| `account_id` | valor | `não` | Id da conta |
+| Parâmetro | Descrição | Valores Permitidos |
+| :---: | :--- | :--- |
+| `accountId` | Id da conta alvo. | Qualquer string em tal formato que identifique uma conta existente. |
+
+## Obter seguidores de uma conta
+
+### Método HTTP
+
+`GET`
+
+### Caminho da URL
+
+`/accounts/{accountId}/followers`
+
+### Descrição
+
+Esse endpoint retorna a lista de contas seguidas por uma determinada conta.
+
+### Parâmetros
+
+#### Caminho da URL
+
+| Parâmetro | Descrição | Valores Permitidos |
+| :---: | :--- | :--- |
+| `accountId` | Id da conta alvo. | Qualquer string em tal formato que identifique uma conta existente. |
 
 ## Obter filmes curtidos por uma conta
 
@@ -397,27 +412,27 @@ Esse endpoint permite obter a lista de contas que uma determinada conta segue. Q
 
 ### Caminho da URL
 
-`/accounts/{account_id}/likes/movies`
+`/accounts/{accountId}/likes/movies`
 
 ### Descrição
 
-Esse endpoint permite obter a lista de filmes que foram curtidos por uma determinada conta. A lista de filmes curtidos é uma informação pública das contas.
+Esse endpoint retorna a lista de filmes curtidos por uma conta.
 
 ### Parâmetros
 
 #### Caminho da URL
 
-| Parâmetro | Valor | Opcional | Descrição |
-| :---: | :---: | :---: | :---: |
-| `account_id` | valor | `não` | Id da conta |
+| Parâmetro | Descrição | Valores Permitidos |
+| :---: | :--- | :--- |
+| `accountId` | Id da conta alvo. | Qualquer string em tal formato que identifique uma conta existente. |
 
-#### Parâmetros da query string
+#### Query String
 
-| Parâmetro | Valor | Opcional | Descrição |
-| :---: | :---: | :---: | :---: |
-| `sort_by` | valor | `sim` | Critério de ordenação |
-| `sort_order` | valor | `sim` | Determina se a ordenação é crescente ou decrescente |
-| `filter` | valor | `sim` | descrição |
+| Parâmetro | Descrição | Valores Permitidos |
+| :--- : | :--- | :--- |
+| `sortBy` | Define o critério de ordenação dos filmes. | ... |
+| `sortOrder` | Define se a ordenação é crescente ou descrecente. | Um dos seguintes: {"cresc", "desc"} |
+| `filter` | ... | ... |
 
 ## Obter filmes assistidos por uma conta
 
@@ -471,7 +486,7 @@ Esse endpoint permite obter a lista de avaliações de filmes que foram curtidas
 | :---: | :---: | :---: | :---: |
 | `account_id` | valor | `não` | Id da conta |
 
-## Obter comentários da conta em avaliações
+## Obter comentários de uma conta em avaliações
 
 ### Método HTTP
 
@@ -727,24 +742,9 @@ O corpo da requisição deve conter as informações necessárias para a criaç�
   "name": "Filmes de terror favoritos",
   "description": "Lista com os meus filmes de terror favoritos",
   "visibility": "public",
-  "is_ranked": false,
-  "entries": [
-    {
-      "movie_id": "123412",
-      "description": "Meu filme favorito de terror durante a minha adolescência",
-      "position": 1
-    },
-    { 
-      "movie_id": "6234234",
-      "description": "Filme recente que já se tornou uma dos meus favoritos do gênero",
-      "position": 2
-    }
-  ]
+  "is_ranked": false
 }
 ```
-
-> [!IMPORTANT]
-> É necessário pelo menos uma entrada para que a lista seja criada e no máximo X entradas podem ser passadas de uma única vez quando uma nova lista é criada.
 
 #### Detalhes
 
@@ -753,12 +753,7 @@ O corpo da requisição deve conter as informações necessárias para a criaç�
 | `name` | `string` | `não` | Nome da lista |
 | `description` | `string` | `sim` | Descrição da lista |
 | `visibility` | `enum` | `sim` | Visibilidade da lista. Valores possíveis: ("public", "private")|
-| `is_ranked` | `boolean` | `sim` | Determinada se a lista é rankeada ou não |
-| `entries` | `array` | `não` | Entradas da nova lista |
-
-**Observações**:
-
-Detalhar mais as restrições...
+| `is_ranked` | `boolean` | `sim` | Determinada se a lista representa um ranking de filmes ou não |
 
 ## Excluir lista de filmes
 
@@ -772,7 +767,7 @@ Detalhar mais as restrições...
 
 ### Descrição
 
-Esse endpoint permite que uma lista de filmes de uma conta seja excluída.
+Esse endpoint permite que uma lista de filmes seja excluída.
 
 ### Parâmetros
 
@@ -864,7 +859,7 @@ O corpo da requisição deve conter os novos valores para as configurações da 
   "name": "Filmes de terror favoritos",
   "description": "Lista com os meus filmes de terror favoritos",
   "visibility": "public",
-  "is_ranked": false,
+  "is_ranked": false
 }
 ```
 
@@ -876,29 +871,271 @@ O corpo da requisição deve conter os novos valores para as configurações da 
 | `description` | `string` | `sim` | Descrição da lista |
 | `visibility` | `enum` | `sim` | Visibilidade da lista. Valores possíveis: ("public", "private")|
 | `is_ranked` | `boolean` | `sim` | Determinada se a lista é rankeada ou não |
-| `entries` | `array` | `não` | Entradas da nova lista |
-
-**Observações**:
-
-Detalhar mais as restrições...
 
 ## Obter listas de filmes de uma conta
 
+### Método HTTP
+
+`GET`
+
+### Caminho da URL
+
+`/accounts/{account_id}/movie_lists`
+
 ### Descrição
 
-Se o token de autorização for passado ele pega todas as listas, se não apenas as listas públicas são retornadas
+Esse endpoint permite obter as listas de filmes de uma conta. Se o token de autorização for passado e for válido todas as listas de filmes da conta são retornadas, se não apenas as listas públicas serão retornadas.
+
+### Parâmetros
+
+#### Caminho da URL
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `account_id` | valor | `não` | Id da conta |
+
+#### Parâmetros da query string
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `sort_by` | valor | `sim` | Critério de ordenação |
+| `sort_order` | valor | `sim` | Determina se a ordenação é crescente ou decrescente |
+| `list_visibility_filter` | valor | `sim` | descrição |
+
+#### HTTP Headers
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `authorization` | valor | `sim` | JWT token |
 
 ## Obter informações de uma lista de filmes
 
+### Método HTTP
+
+`GET`
+
+### Caminho da URL
+
+`movie_lists/{movie_list_id}`
+
+### Descrição
+
+Esse endpoint permite obter as informações de uma lista de filmes. Se a lista de filmes for privada um token de autorização é necessário para acessar as informações da lista.
+
+### Parâmetros
+
+#### Caminho da URL
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `movie_list_id` | valor | `não` | Id da lista de filmes |
+
+#### HTTP Headers
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `authorization` | valor | `sim` | JWT token |
+
 ## Adicionar entrada a uma lista de filmes
+
+### Método HTTP
+
+`POST`
+
+### Caminho da URL
+
+`/accounts/{account_id}/movie_lists/{movie_list_id}/entries`
+
+### Descrição
+
+Esse endpoint permite adicionar uma entrada a uma lista de filmes.
+
+### Parâmetros
+
+#### Caminho da URL
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `account_id` | valor | `não` | Id da conta |
+| `movie_list_id` | valor | `não` | Id da lista de filmes |
+
+#### HTTP Headers
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `authorization` | valor | `sim` | JWT token |
+
+### Request Body
+
+#### Content-Type
+
+`application/json`
+
+#### Descrição
+
+O corpo da requisição deve conter as informações da nova entrada.
+
+#### Exemplo
+
+```json
+{
+  "movie_id": "34223452",
+  "description": "Descrição da entrada",
+  "position": 10
+}
+```
+
+#### Detalhes
+
+| Membro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :--- |
+| `movie_id` | `string` | `não` | Id do filme |
+| `description` | `string` | `sim` | Descrição da entrada |
+| `position` | `integer` | `sim` | Posição em que a entrada será inserida. A entrada será adicionada ao final se não especificado. |
 
 ## Remover entrada de uma lista de filmes
 
+### Método HTTP
+
+`DELETE`
+
+### Caminho da URL
+
+`/accounts/{account_id}/movie_lists/{movie_list_id}/entries/{movie_id}`
+
+### Descrição
+
+Esse endpoint permite que uma entrada de uma lista de filmes seja excluída.
+
+### Parâmetros
+
+#### Caminho da URL
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `account_id` | valor | `não` | Id da conta |
+| `movie_list_id` | valor | `não` | Id da lista de filmes |
+| `movie_id` | valor | `não` | Id do filme associado à entrada |
+
+#### HTTP Headers
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `authorization` | valor | `sim` | JWT token |
+
 ## Obter configurações de uma entrada de uma lista de filmes
+
+### Método HTTP
+
+`GET`
+
+### Caminho da URL
+
+`/accounts/{account_id}/movie_lists/{movie_list_id}/entries/{movie_id}/conf`
+
+### Descrição
+
+Esse endpoint permite obter as configurações de uma entrada de uma lista de filmes.
+
+### Parâmetros
+
+#### Caminho da URL
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `account_id` | valor | `não` | Id da conta |
+| `movie_list_id` | valor | `não` | Id da lista de filmes |
+| `movie_id` | valor | `não` | Id do filme associado à entrada |
+
+#### HTTP Headers
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `authorization` | valor | `não` | JWT token |
 
 ## Editar configurações de uma entrada de uma lista de filmes
 
+### Método HTTP
+
+`PUT`
+
+### Caminho da URL
+
+`/accounts/{account_id}/movie_lists/{movie_list_id}/entries/{movie_id}/conf`
+
+### Descrição
+
+Esse endpoint permite editar as configurações de uma entrada de uma lista de filmes.
+
+### Parâmetros
+
+#### Caminho da URL
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `account_id` | valor | `não` | Id da conta |
+| `movie_list_id` | valor | `não` | Id da lista de filmes |
+| `movie_id` | valor | `não` | Id do filme associado à entrada |
+
+#### HTTP Headers
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `authorization` | valor | `não` | JWT token |
+
+### Request Body
+
+#### Content-Type
+
+`application/json`
+
+#### Descrição
+
+O corpo da requisição deve conter os novos valores para as configurações da entrada.
+
+#### Exemplo
+
+```json
+{
+  "description": "Descrição da entrada",
+  "position": 10
+}
+```
+
+#### Detalhes
+
+| Membro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :--- |
+| `description` | `string` | `sim` | Descrição da entrada |
+| `position` | `integer` | `sim` | Posição em que a entrada será inserida |
+
 ## Obter entradas de uma lista de filmes
+
+### Método HTTP
+
+`GET`
+
+### Caminho da URL
+
+`movie_lists/{movie_list_id}/entries`
+
+### Descrição
+
+Esse endpoint permite obter a lista de entradas de uma lista de filmes. Se a lista for privada um token de autorização precisa ser passado.
+
+### Parâmetros
+
+#### Caminho da URL
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `movie_list_id` | valor | `não` | Id da lista de filmes |
+
+#### HTTP Headers
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `authorization` | valor | `sim` | JWT token |
 
 # Filmes
 
@@ -906,15 +1143,209 @@ Nesta seção...
 
 ## Obter informações de um filme
 
+### Método HTTP
+
+`GET`
+
+### Caminho da URL
+
+`movies/{movie_id}`
+
+### Descrição
+
+Esse endpoint permite obter as informações relacionadas com um determinado filme.
+
+### Parâmetros
+
+#### Caminho da URL
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `movie_id` | valor | `não` | Id do filme |
+
 ## Curtir filme
+
+### Método HTTP
+
+`POST`
+
+### Caminho da URL
+
+`/accounts/{account_id}/likes/movies`
+
+### Descrição
+
+Esse endpoint permite que uma conta curta um filme.
+
+### Parâmetros
+
+#### Caminho da URL
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `account_id` | valor | `não` | Id da conta |
+
+#### HTTP Headers
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `authorization` | valor | `sim` | JWT token |
+
+### Request Body
+
+#### Content-Type
+
+`application/json`
+
+#### Descrição
+
+O corpo da requisição deve conter o id do filme que será curtido.
+
+#### Exemplo
+
+```json
+{
+  "movie_id": "112341234"
+}
+```
+
+#### Detalhes
+
+| Membro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :--- |
+| `movie_id` | `string` | `não` | Id do filme |
 
 ## Deixar de curtir filme
 
+### Método HTTP
+
+`DELETE`
+
+### Caminho da URL
+
+``/accounts/{account_id}/likes/movies/{movie_id}`
+
+### Descrição
+
+Esse endpoint permite que uma conta deixe de curtir um filme.
+
+### Parâmetros
+
+#### Caminho da URL
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `account_id` | valor | `não` | Id da conta |
+| `movie_id` | valor | `não` | Id do filme curtido |
+
+#### HTTP Headers
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `authorization` | valor | `não` | JWT token |
+
 ## Marcar filme como assistido
+
+### Método HTTP
+
+`POST`
+
+### Caminho da URL
+
+`/accounts/{account_id}/watched_movies/`
+
+### Descrição
+
+Esse endpoint permite que uma conta marque um filme como assistido.
+
+### Parâmetros
+
+#### Caminho da URL
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `account_id` | valor | `não` | Id da conta |
+
+#### HTTP Headers
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `authorization` | valor | `não` | JWT token |
+
+### Request Body
+
+#### Content-Type
+
+`application/json`
+
+#### Descrição
+
+O corpo da requisição deve conter o id do filme que será marcado como assistido.
+
+#### Exemplo
+
+```json
+{
+  "movie_id": "112341234"
+}
+```
+
+#### Detalhes
+
+| Membro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :--- |
+| `movie_id` | `string` | `não` | Id do filme |
 
 ## Desmarcar filme como assistido
 
+### Método HTTP
+
+`DELETE`
+
+### Caminho da URL
+
+`/accounts/{account_id}/watched_movies/{movie_id}`
+
+### Descrição
+
+Esse endpoint permite que uma conta desmarque um filme como assistido.
+
+### Parâmetros
+
+#### Caminho da URL
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `account_id` | valor | `não` | Id da conta |
+| `movie_id` | valor | `não` | Id do filme |
+
+#### HTTP Headers
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `authorization` | valor | `não` | JWT token |
+
 ## Obter avaliações de um filme
+
+### Método HTTP
+
+`GET`
+
+### Caminho da URL
+
+`/movies/{movie_id}/reviews`
+
+### Descrição
+
+Esse endpoint permite obter a lista de avaliações de um determinado filme.
+
+### Parâmetros
+
+#### Caminho da URL
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `movie_id` | valor | `não` | Id do filme |
 
 # Avaliações
 
@@ -922,23 +1353,315 @@ Nesta seção...
 
 ## Avaliar filme
 
-## Excluir avaliação de um filme
+### Método HTTP
 
-## Obter configurações de uma avaliação
+`POST`
 
-## Editar configurações de uma avaliação
+### Caminho da URL
 
-## Obter avaliação de uma conta para um filme
+`accounts/{account_id}/reviews`
 
-## Obter avaliações de uma conta
+### Descrição
 
-## Adicionar comentário a uma avaliação
+Esse endpoint permite que uma conta avalie um determinado filme.
+
+### Parâmetros
+
+#### Caminho da URL
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `account_id` | valor | `não` | Id da conta |
+
+#### HTTP Headers
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `authorization` | valor | `não` | JWT token |
+
+### Request Body
+
+#### Content-Type
+
+`application/json`
 
 #### Descrição
 
-To create a comment, first retrieve the post ID with /posts, then use the ID here to add a comment.
+O corpo da requisição deve conter as informações necessárias para criar a avaliação.
+
+#### Exemplo
+
+```json
+{
+  "movie_id": "112341234",
+  "content": "Review do filme",
+  "rating": 5
+}
+```
+
+#### Detalhes
+
+| Membro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :--- |
+| `movie_id` | `string` | `não` | Id do filme |
+| `content` | `string` | `não` | Review do filme |
+| `rating` | `string` | `não` | Avaliação do filme de 1 à 10. 1 significa metade de 1 estrela e 10 significa 5 estrelas. |
+
+## Excluir avaliação de um filme
+
+### Método HTTP
+
+`DELETE`
+
+### Caminho da URL
+
+`accounts/{account_id}/reviews/{movie_id}`
+
+### Descrição
+
+Esse endpoint permite que uma avaliação de uma conta seja excluída.
+
+### Parâmetros
+
+#### Caminho da URL
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `account_id` | valor | `não` | Id da conta |
+| `movie_id` | valor | `não` | Id do filme associado a avaliação |
+
+#### HTTP Headers
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `authorization` | valor | `não` | JWT token |
+
+## Obter configurações de uma avaliação
+
+### Método HTTP
+
+`GET`
+
+### Caminho da URL
+
+`accounts/{account_id}/reviews/{movie_id}/conf`
+
+### Descrição
+
+Esse endpoint permite obter as configurações de uma avaliação.
+
+### Parâmetros
+
+#### Caminho da URL
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `account_id` | valor | `não` | Id da conta |
+| `movie_id` | valor | `não` | Id do filme associado a avaliação |
+
+#### HTTP Headers
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `authorization` | valor | `não` | JWT token |
+
+## Editar configurações de uma avaliação
+
+### Método HTTP
+
+`PUT`
+
+### Caminho da URL
+
+`accounts/{account_id}/reviews/{movie_id}/conf`
+
+### Descrição
+
+Esse endpoint permite editar as configurações de uma avaliação.
+
+### Parâmetros
+
+#### Caminho da URL
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `account_id` | valor | `não` | Id da conta |
+| `movie_id` | valor | `não` | Id do filme associado a avaliação |
+
+#### HTTP Headers
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `authorization` | valor | `não` | JWT token |
+
+### Request Body
+
+#### Content-Type
+
+`application/json`
+
+#### Descrição
+
+O corpo da requisição deve conter os novos valores para as configurações da avaliação.
+
+#### Exemplo
+
+```json
+{
+  "content": "Review do filme",
+  "rating": 5
+}
+```
+
+#### Detalhes
+
+| Membro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :--- |
+| `content` | `string` | `não` | Review do filme |
+| `rating` | `string` | `não` | Avaliação do filme de 1 à 10. 1 significa metade de 1 estrela e 10 significa 5 estrelas. |
+
+## Obter avaliação de uma conta para um filme
+
+### Método HTTP
+
+`GET`
+
+### Caminho da URL
+
+`reviews/{account_id}/{movie_id}`
+
+### Descrição
+
+Esse endpoint permite obter a avaliação de uma conta para um filme.
+
+### Parâmetros
+
+#### Caminho da URL
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `account_id` | valor | `não` | Id da conta |
+| `movie_id` | valor | `não` | Id do filme associado a avaliação |
+
+## Obter avaliações de uma conta
+
+### Método HTTP
+
+`GET`
+
+### Caminho da URL
+
+`accounts/{account_id}/reviews/`
+
+### Descrição
+
+Esse endpoint permite obter todas as avaliações feitas por uma conta.
+
+### Parâmetros
+
+#### Caminho da URL
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `account_id` | valor | `não` | Id da conta |
+
+## Adicionar comentário a uma avaliação
+
+### Método HTTP
+
+`POST`
+
+### Caminho da URL
+
+`reviews/{account_id}/{movie_id}/comments`
+
+### Descrição
+
+Esse endpoint permite adicionar um comentário a uma avaliação.
+
+### Parâmetros
+
+#### Caminho da URL
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `account_id` | valor | `não` | Id da conta |
+| `movie_id` | valor | `não` | Id do filme associado a avaliação |
+
+<!-- Ver a questão de quem tem autorização comentar e como vai funcionar isso -->
+
+### Request Body
+
+#### Content-Type
+
+`application/json`
+
+#### Descrição
+
+O corpo da requisição deve conter o conteúdo do comentário.
+
+#### Exemplo
+
+```json
+{
+  "content": "Review do filme"
+}
+```
+
+#### Detalhes
+
+| Membro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :--- |
+| `content` | `string` | `não` | Corpo do comentário |
 
 ## Remover comentário de uma avaliação
+
+### Método HTTP
+
+`DELETE`
+
+### Caminho da URL
+
+`reviews/{account_id}/{movie_id}/comments/{comment_id}`
+
+### Descrição
+
+Esse endpoint permite .
+
+### Parâmetros
+
+#### Caminho da URL
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `account_id` | valor | `não` | Id da conta |
+| `movie_id` | valor | `não` | Id do filme associado a avaliação |
+
+<!-- Ver a questão de quem tem autorização comentar e como vai funcionar isso -->
+
+### Request Body
+
+#### Content-Type
+
+`application/json`
+
+#### Descrição
+
+O corpo da requisição deve conter o conteúdo do comentário.
+
+#### Exemplo
+
+```json
+{
+  "content": "Review do filme"
+}
+```
+
+#### Detalhes
+
+| Membro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :--- |
+| `content` | `string` | `não` | Corpo do comentário |
 
 ## Editar comentário de uma avaliação
 
@@ -956,12 +1679,92 @@ Nesta seção...
 
 ## Obter histórico das ações da conta
 
+### Método HTTP
+
+`GET`
+
+### Caminho da URL
+
+`accounts/{account_id}/activity/own`
+
+### Descrição
+
+Esse endpoint permite obter o histórico de ações da conta.
+
+### Parâmetros
+
+#### Caminho da URL
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `account_id` | valor | `não` | Id da conta |
+
+#### HTTP Headers
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `authorization` | valor | `não` | JWT token |
+
 ## Obter histórico das ações de amigos
 
+### Método HTTP
+
+`GET`
+
+### Caminho da URL
+
+`accounts/{account_id}/activity/friends`
+
+### Descrição
+
+Esse endpoint permite obter o histórico de ações de contas amigas. Para duas contas serem amigas as duas precisam se seguir.
+
+### Parâmetros
+
+#### Caminho da URL
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `account_id` | valor | `não` | Id da conta |
+
+#### HTTP Headers
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `authorization` | valor | `não` | JWT token |
+
 ## Obter histórico das ações de outras contas direcionadas a conta
+
+### Método HTTP
+
+`GET`
+
+### Caminho da URL
+
+`accounts/{account_id}/activity/incoming`
+
+### Descrição
+
+Esse endpoint permite obter o histórico de ações derecionados a conta. Explicar melhor...
+
+### Parâmetros
+
+#### Caminho da URL
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `account_id` | valor | `não` | Id da conta |
+
+#### HTTP Headers
+
+| Parâmetro | Valor | Opcional | Descrição |
+| :---: | :---: | :---: | :---: |
+| `authorization` | valor | `não` | JWT token |
 
 # Outros
 
 Nesta seção...
 
 ## Verificar username
+
+<!-- Ver como funcionaria esse endpoint e se seria necessário um outro endpoint para verificar endereços de email -->
