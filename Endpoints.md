@@ -102,7 +102,7 @@ Esse endpoint cria uma nova conta na aplicação e retorna o id da conta criada.
 
 #### Descrição
 
-O corpo da requisição **deve** conter um objeto JSON com as informações necessárias para a criação da nova conta. Os membros do objeto JSON são descritos na tabela abaixo:
+O corpo da requisição deve conter um objeto JSON com as informações necessárias para a criação da nova conta. Os membros do objeto JSON são descritos na tabela abaixo:
 
 | Membro | Tipo | Opcional | Descrição |
 | :---: | :---: | :---: | :--- |
@@ -114,7 +114,7 @@ O corpo da requisição **deve** conter um objeto JSON com as informações nece
 | `bio` | `string` | `sim` | Biografia do usuário. |
 | `favoriteMovies` | `array` de elementos `` | `sim` | Lista de filmes favoritos do usuário. A lista de filmes favoritos deve atender aos critérios descritos abaixo. |
 
-**Restrições**:
+Restrições:
 
 `password` não pode ser a string vazia e precisa satisfazer os seguintes critérios:
 - Primeiro critério
@@ -242,7 +242,7 @@ Esse endpoint modifica os valores atuais das configurações de uma conta.
 
 #### Descrição
 
-O corpo da requisição **deve** conter um objeto JSON com os novos valores para as configurações da conta. Os membros do objeto JSON são descritos na tabela abaixo:
+O corpo da requisição deve conter um objeto JSON com os novos valores para as configurações da conta. Os membros do objeto JSON são descritos na tabela abaixo:
 
 | Membro | Tipo | Opcional | Descrição |
 | :---: | :---: | :---: | :--- |
@@ -322,16 +322,12 @@ Esse endpoint modifica a senha de uma conta.
 
 #### Descrição
 
-O corpo da requisição **deve** conter um objeto JSON com a senha atual e a nova senha. Os membros do objeto JSON são descritos na tabela abaixo:
+O corpo da requisição deve conter um objeto JSON com a senha atual e a nova senha. Os membros do objeto JSON são descritos na tabela abaixo:
 
 | Membro | Tipo | Opcional | Descrição |
 | :---: | :---: | :---: | :--- |
 | `currentPassword` | `string` | `não` | Senha atual da conta. |
-| `newPassword` | `string` | `não` | Nova senha da conta. |
-
-**Restrições**:
-
-`newPassword` deve satisfazer os critérios para senhas descrito em [Criar conta](#criar-conta).
+| `newPassword` | `string` | `não` | Nova senha da conta. Deve satisfazer os critérios para senhas descrito em [Criar conta](#criar-conta). |
 
 #### Exemplos
 
@@ -376,7 +372,7 @@ Esse endpoint faz com que uma conta começe a seguir uma outra conta.
 
 #### Descrição
 
-O corpo da requisição **deve** conter um objeto JSON com o id da conta que será seguida. Os membros do objeto JSON são descritos na tabela abaixo:
+O corpo da requisição deve conter um objeto JSON com o id da conta que será seguida. Os membros do objeto JSON são descritos na tabela abaixo:
 
 | Membro | Tipo | Opcional | Descrição |
 | :---: | :---: | :---: | :--- |
@@ -491,7 +487,7 @@ Esse endpoint marca um filmes como assistido.
 
 #### Descrição
 
-O corpo da requisição **deve** conter um objeto JSON com o id do filme que será marcado como assistido. Os membros do objeto JSON são descritos na tabela abaixo:
+O corpo da requisição deve conter um objeto JSON com o id do filme que será marcado como assistido. Os membros do objeto JSON são descritos na tabela abaixo:
 
 | Membro | Tipo | Opcional | Descrição |
 | :---: | :---: | :---: | :--- |
@@ -597,7 +593,7 @@ Esse endpoint adiciona um filme à watchlist da conta.
 
 #### Descrição
 
-O corpo da requisição **deve** conter um objeto JSON com o id do filme que será adicionado à watchlist. Os membros do objeto JSON são descritos na tabela abaixo:
+O corpo da requisição deve conter um objeto JSON com o id do filme que será adicionado à watchlist. Os membros do objeto JSON são descritos na tabela abaixo:
 
 | Membro | Tipo | Opcional | Descrição |
 | :---: | :---: | :---: | :--- |
@@ -696,7 +692,7 @@ Esse endpoint cria uma nova lista de filmes.
 
 #### Descrição
 
-O corpo da requisição **deve** conter um objeto JSON com as informações necessárias para a criação da nova lista de filmes. Os membros do objeto JSON são descritos na tabela abaixo:
+O corpo da requisição deve conter um objeto JSON com as informações necessárias para a criação da nova lista de filmes. Os membros do objeto JSON são descritos na tabela abaixo:
 
 | Membro | Tipo | Opcional | Descrição |
 | :---: | :---: | :---: | :--- |
@@ -778,7 +774,7 @@ Esse endpoint modifica as informações de uma lista de filmes. As entradas da l
 
 #### Descrição
 
-O corpo da requisição **deve** conter um objeto JSON com os novos valores para a lista de filmes. Os membros do objeto JSON são descritos na tabela abaixo:
+O corpo da requisição deve conter um objeto JSON com os novos valores para a lista de filmes. Os membros do objeto JSON são descritos na tabela abaixo:
 
 | Membro | Tipo | Opcional | Descrição |
 | :---: | :---: | :---: | :--- |
@@ -890,7 +886,7 @@ Esse endpoint adiciona uma entrada a uma lista de filmes.
 
 #### Descrição
 
-O corpo da requisição **deve** conter um objeto JSON com as informações da nova entrada. Os membros do objeto JSON são descritos na tabela abaixo:
+O corpo da requisição deve conter um objeto JSON com as informações da nova entrada. Os membros do objeto JSON são descritos na tabela abaixo:
 
 | Membro | Tipo | Opcional | Descrição |
 | :---: | :---: | :---: | :--- |
@@ -970,7 +966,7 @@ Esse endpoint modifica uma entrada de uma lista de filmes.
 
 #### Descrição
 
-O corpo da requisição **deve** conter um objeto JSON com os novos valores para a entrada da lista de filmes. Os membros do objeto JSON são descritos na tabela abaixo:
+O corpo da requisição deve conter um objeto JSON com os novos valores para a entrada da lista de filmes. Os membros do objeto JSON são descritos na tabela abaixo:
 
 | Membro | Tipo | Opcional | Descrição |
 | :---: | :---: | :---: | :--- |
@@ -1090,7 +1086,7 @@ Esse endpoint permite com que uma conta avalie um determinado filme.
 
 #### Descrição
 
-O corpo da requisição **deve** conter um objeto JSON com as informações necessárias para a criação da avaliação. Os membros do objeto JSON são descritos na tabela abaixo:
+O corpo da requisição deve conter um objeto JSON com as informações necessárias para a criação da avaliação. Os membros do objeto JSON são descritos na tabela abaixo:
 
 | Membro | Tipo | Opcional | Descrição |
 | :---: | :---: | :---: | :--- |
@@ -1166,7 +1162,7 @@ Esse endpoint modifica uma avaliação.
 
 #### Descrição
 
-O corpo da requisição **deve** conter um objeto JSON com os novos valores para a avaliação. Os membros do objeto JSON são descritos na tabela abaixo:
+O corpo da requisição deve conter um objeto JSON com os novos valores para a avaliação. Os membros do objeto JSON são descritos na tabela abaixo:
 
 | Membro | Tipo | Opcional | Descrição |
 | :---: | :---: | :---: | :--- |
@@ -1283,7 +1279,7 @@ Esse endpoint modifica quais contas possuem permissão para comentar em uma aval
 
 #### Descrição
 
-O corpo da requisição **deve**  conter um objeto JSON com o novo valor para a avaliação. Os membros do objeto JSON são descritos na tabela abaixo:
+O corpo da requisição deve  conter um objeto JSON com o novo valor para a avaliação. Os membros do objeto JSON são descritos na tabela abaixo:
 
 | Membro | Tipo | Opcional | Descrição |
 | :---: | :---: | :---: | :--- |
@@ -1329,7 +1325,7 @@ Esse endpoint permite com que uma conta curta uma avaliação.
 
 #### Descrição
 
-O corpo da requisição **deve** conter um objeto JSON com as informações necessárias para registrar a curtida. Os membros do objeto JSON são descritos na tabela abaixo:
+O corpo da requisição deve conter um objeto JSON com as informações necessárias para registrar a curtida. Os membros do objeto JSON são descritos na tabela abaixo:
 
 | Membro | Tipo | Opcional | Descrição |
 | :---: | :---: | :---: | :--- |
@@ -1421,7 +1417,7 @@ Esse endpoint permite com que uma conta curta um filme.
 
 #### Descrição
 
-O corpo da requisição **deve** conter um objeto JSON com as informações necessárias para registrar a curtida. Os membros do objeto JSON são descritos na tabela abaixo:
+O corpo da requisição deve conter um objeto JSON com as informações necessárias para registrar a curtida. Os membros do objeto JSON são descritos na tabela abaixo:
 
 | Membro | Tipo | Opcional | Descrição |
 | :---: | :---: | :---: | :--- |
@@ -1513,7 +1509,7 @@ Esse endpoint permite com que uma conta curta uma lista de filmes.
 
 #### Descrição
 
-O corpo da requisição **deve** conter um objeto JSON com as informações necessárias para registrar a curtida. Os membros do objeto JSON são descritos na tabela abaixo:
+O corpo da requisição deve conter um objeto JSON com as informações necessárias para registrar a curtida. Os membros do objeto JSON são descritos na tabela abaixo:
 
 | Membro | Tipo | Opcional | Descrição |
 | :---: | :---: | :---: | :--- |
@@ -1609,7 +1605,7 @@ Esse endpoint adiciona um comentário a uma avaliação.
 
 #### Descrição
 
-O corpo da requisição **deve** conter um objeto JSON com as informações necessárias para registrar o comentário. Os membros do objeto JSON são descritos na tabela abaixo:
+O corpo da requisição deve conter um objeto JSON com as informações necessárias para registrar o comentário. Os membros do objeto JSON são descritos na tabela abaixo:
 
 | Membro | Tipo | Opcional | Descrição |
 | :---: | :---: | :---: | :--- |
@@ -1687,7 +1683,7 @@ Esse endpoint modifica um comentário de uma avaliação.
 
 #### Descrição
 
-O corpo da requisição **deve** conter um objeto JSON com o novo contéudo do comentário. Os membros do objeto JSON são descritos na tabela abaixo:
+O corpo da requisição deve conter um objeto JSON com o novo contéudo do comentário. Os membros do objeto JSON são descritos na tabela abaixo:
 
 | Membro | Tipo | Opcional | Descrição |
 | :---: | :---: | :---: | :--- |
