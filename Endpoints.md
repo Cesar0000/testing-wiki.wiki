@@ -35,7 +35,8 @@ Todos os endpoints implementados nesse projeto são descritos em detalhes neste 
   - [Acessar entradas de uma lista de filmes](#acessar-entradas-de-uma-lista-de-filmes)
 - [Filmes](#filmes)
   - [Buscar filmes](#buscar-filmes)
-  - [Acessar filme](#acessar-filme)
+  - [Acessar informações de um filme](#acessar-informações-de-um-filme)
+  - [Acessar cartaz de um filme](#acessar-cartaz-de-um-filme)
 - [Avaliações](#avaliações)
   - [Avaliar filme](#avaliar-filme)
   - [Acessar avaliação](#acessar-avaliação)
@@ -1034,7 +1035,7 @@ Esse endpoint retorna os filmes correspondentes aos parâmetros passados na quer
 | `sortOrder` | Ordenação da lista. Possíveis valores: `cresc`, `desc`. `desc` é o valor padrão. |
 | `filter` | ... |
 
-## Acessar filme
+## Acessar informações de um filme
 
 ### Método HTTP
 
@@ -1046,7 +1047,27 @@ Esse endpoint retorna os filmes correspondentes aos parâmetros passados na quer
 
 ### Descrição
 
-Esse endpoint retorna as dados de um determinado filme.
+Esse endpoint retorna as informações de um determinado filme.
+
+### Parâmetros do caminho da URL
+
+| Parâmetro | Descrição |
+| :---: | :--- |
+| `movieId` | Id do filme. |
+
+## Acessar cartaz de um filme
+
+### Método HTTP
+
+`GET`
+
+### Caminho da URL
+
+`/movies/{movieId}/poster`
+
+### Descrição
+
+Esse endpoint retorna o cartaz de um determinado filme.
 
 ### Parâmetros do caminho da URL
 
