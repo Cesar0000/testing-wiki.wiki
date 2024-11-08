@@ -177,9 +177,9 @@ Esse endpoint exclui uma conta existente na aplicação. Ao excluir uma conta to
 | :---: | :--- |
 | `accountId` | Id da conta alvo. |
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
@@ -203,9 +203,9 @@ Esse endpoint retorna os valores atuais das configurações de uma conta.
 | :---: | :--- |
 | `accountId` | Id da conta alvo. |
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
@@ -213,7 +213,7 @@ Esse endpoint retorna os valores atuais das configurações de uma conta.
 
 ### Método HTTP
 
-`PUT`
+`PATCH`
 
 ### Caminho da URL
 
@@ -229,9 +229,9 @@ Esse endpoint modifica os valores atuais das configurações de uma conta.
 | :---: | :--- |
 | `accountId` | Id da conta alvo. |
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
@@ -293,7 +293,7 @@ Esse endpoint retorna a lista de contas que correspondem a string de busca passa
 
 ### Método HTTP
 
-`PUT`
+`POST`
 
 ### Caminho da URL
 
@@ -309,9 +309,9 @@ Esse endpoint modifica a senha de uma conta.
 | :---: | :--- |
 | `accountId` | Id da conta alvo. |
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
@@ -359,9 +359,9 @@ Esse endpoint faz com que uma conta começe a seguir uma outra conta.
 | :---: | :--- |
 | `accountId` | Id da conta alvo. |
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
@@ -408,9 +408,9 @@ Esse endpoint faz com que uma conta deixe de seguir uma outra conta.
 | `accountId` | Id da conta alvo. |
 | `followedAccountId` | Id da conta seguida. |
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
@@ -474,9 +474,9 @@ Esse endpoint marca um filmes como assistido.
 | :---: | :--- |
 | `accountId` | Id da conta alvo. |
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
@@ -522,9 +522,9 @@ Esse endpoint desmarca um filme como assistido.
 | `accountId` | Id da conta alvo. |
 | `movieId` | Id do filme assistido. |
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
@@ -580,9 +580,9 @@ Esse endpoint adiciona um filme à watchlist da conta.
 | :---: | :--- |
 | `accountId` | Id da conta alvo. |
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
@@ -629,9 +629,9 @@ Esse endpoint remove um filme da watchlist da conta.
 | `accountId` | Id da conta alvo. |
 | `movieId` | Id do filme presente na watchlist. |
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
@@ -679,9 +679,9 @@ Esse endpoint cria uma nova lista de filmes.
 | :---: | :--- |
 | `accountId` | Id da conta alvo. |
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
@@ -735,9 +735,9 @@ Esse endpoint retorna as informações de uma lista de filmes. Se a lista de fil
 | :---: | :--- |
 | `movieListId` | Id da lista de filmes alvo. |
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `sim` | ... |
 
@@ -745,7 +745,7 @@ Esse endpoint retorna as informações de uma lista de filmes. Se a lista de fil
 
 ### Método HTTP
 
-`PUT`
+`PATCH`
 
 ### Caminho da URL
 
@@ -761,9 +761,9 @@ Esse endpoint modifica as informações de uma lista de filmes. As entradas da l
 | :---: | :--- |
 | `movieListId` | Id da lista de filmes alvo. |
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `sim` | ... |
 
@@ -820,9 +820,9 @@ Esse endpoint exclui uma lista de filmes.
 | :---: | :--- |
 | `movieListId` | Id da lista de filmes alvo. |
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
@@ -847,9 +847,9 @@ Esse endpoint retorna as listas de filmes públicas correspondentes aos parâmet
 | `accountId` | Id da conta a qual as listas de filmes devem pertencer. |
 | `movieId` | Id do filme que deve fazer parte das listas de filmes. |
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `sim` | ... |
 
@@ -873,9 +873,9 @@ Esse endpoint adiciona uma entrada a uma lista de filmes.
 | :---: | :--- |
 | `movieListId` | Id da lista de filmes alvo. |
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
@@ -926,9 +926,9 @@ Esse endpoint exclui uma entrada de uma lista de filmes.
 | `movieListId` | Id da lista de filmes alvo. |
 | `movieId` | Id do filme associado á entrada. |
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
@@ -936,7 +936,7 @@ Esse endpoint exclui uma entrada de uma lista de filmes.
 
 ### Método HTTP
 
-`PUT`
+`PATCH`
 
 ### Caminho da URL
 
@@ -953,9 +953,9 @@ Esse endpoint modifica uma entrada de uma lista de filmes.
 | `movieListId` | Id da lista de filmes alvo. |
 | `movieId` | Id do filme associado á entrada. |
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
@@ -1003,9 +1003,9 @@ Esse endpoint retorna as entradas de uma lista de filmes. Se a lista for privada
 | :---: | :--- |
 | `movieListId` | Id da lista de filmes alvo. |
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `sim` | ... |
 
@@ -1093,9 +1093,9 @@ Nesta seção...
 
 Esse endpoint permite com que uma conta avalie um determinado filme.
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
@@ -1153,7 +1153,7 @@ Esse endpoint retorna uma determinada avaliação.
 
 ### Método HTTP
 
-`PUT`
+`PATCH`
 
 ### Caminho da URL
 
@@ -1169,9 +1169,9 @@ Esse endpoint modifica uma avaliação.
 | :---: | :--- |
 | `reviewId` | Id da avaliação alvo. |
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
@@ -1219,9 +1219,9 @@ Esse endpoint exclui uma avalição de um filme.
 | :---: | :--- |
 | `reviewId` | Id da avaliação alvo. |
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
@@ -1286,9 +1286,9 @@ Esse endpoint modifica quais contas possuem permissão para comentar em uma aval
 | :---: | :--- |
 | `reviewId` | Id da avalição alvo. |
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
@@ -1332,9 +1332,9 @@ Nesta seção...
 
 Esse endpoint permite com que uma conta curta uma avaliação.
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
@@ -1383,9 +1383,9 @@ Esse endpoint permite com que uma conta deixe de curtir uma avaliação.
 | `accountId` | Id da conta que curtiu a avaliação. |
 | `reviewId` | Id da avaliação que foi curtida. |
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
@@ -1424,9 +1424,9 @@ Esse endpoint retorna as curtidas em avaliações correspondentes aos parâmetro
 
 Esse endpoint permite com que uma conta curta um filme.
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
@@ -1475,9 +1475,9 @@ Esse endpoint permite com que uma conta deixe de curtir um filme.
 | `accountId` | Id da conta que curtiu o filme. |
 | `movieId` | Id do filme que foi curtido. |
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
@@ -1516,9 +1516,9 @@ Esse endpoint retorna as curtidas em filmes correspondentes aos parâmetros pass
 
 Esse endpoint permite com que uma conta curta uma lista de filmes.
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
@@ -1567,9 +1567,9 @@ Esse endpoint permite com que uma conta deixe de curtir uma lista de filmes.
 | `accountId` | Id da conta que curtiu a lista de filmes. |
 | `movieListId` | Id da lista de filmes que foi curtida. |
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
@@ -1612,9 +1612,9 @@ Nesta seção...
 
 Esse endpoint adiciona um comentário a uma avaliação.
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
@@ -1664,9 +1664,9 @@ Esse endpoint remove um comentário de uma avaliação.
 | :---: | :--- |
 | `commentId` | Id do comentário da avaliação. |
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
@@ -1690,9 +1690,9 @@ Esse endpoint modifica um comentário de uma avaliação.
 | :---: | :--- |
 | `commentId` | Id do comentário da avaliação. |
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
@@ -1763,9 +1763,9 @@ Esse endpoint permite obter o histórico de ações de uma conta.
 | :---: | :--- |
 | `accountId` | Id da conta alvo. |
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
@@ -1791,9 +1791,9 @@ Esse endpoint permite obter o histórico de ações das contas seguidas por uma 
 | :---: | :--- |
 | `accountId` | Id da conta alvo. |
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
@@ -1817,9 +1817,9 @@ Esse endpoint permite obter o histórico de ações derecionados a uma conta. Ex
 | :---: | :--- |
 | `accountId` | Id da conta alvo. |
 
-### HTTP Headers
+### Request Header
 
-| Header | Opcional | Descrição |
+| Campo | Opcional | Descrição |
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
