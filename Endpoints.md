@@ -16,10 +16,9 @@ Todos os endpoints implementados nesse projeto são descritos em detalhes neste 
   - [Deixar de seguir conta](#deixar-de-seguir-conta)
   - [Acessar contas seguidas por uma conta](#acessar-contas-seguidas-por-uma-conta)
   - [Acessar seguidores de uma conta](#acessar-seguidores-de-uma-conta)
-  - [Registrar filme como assistido](#registrar-filme-como-assistido)
-  - [Excluir registro de filme assistido](#excluir-registro-de-filme-assistido)
-  - [Editar registro de filme assistido](#editar-registro-de-filme-assistido)
-  - [Acessar registros de filmes assistidos de uma conta](#acessar-registros-de-filmes-assistidos-de-uma-conta)
+  - [Marcar filme como assistido](#marcar-filme-como-assistido)
+  - [Desmarcar filme como assistido](#desmarcar-filme-como-assistido)
+  - [Acessar filmes assistidos por uma conta](#acessar-filmes-assistidos-por-uma-conta)
 - [Watchlists](#watchlists)
   - [Adicionar entrada à watchlist de uma conta](#adicionar-entrada-à-watchlist-de-uma-conta)
   - [Remover entrada da watchlist de uma conta](#remover-entrada-da-watchlist-de-uma-conta)
@@ -38,6 +37,7 @@ Todos os endpoints implementados nesse projeto são descritos em detalhes neste 
   - [Buscar filmes](#buscar-filmes)
   - [Acessar informações de um filme](#acessar-informações-de-um-filme)
   - [Acessar cartaz de um filme](#acessar-cartaz-de-um-filme)
+  - [Acessar contas que assistiram um filme]()
 - [Avaliações](#avaliações)
   - [Avaliar filme](#avaliar-filme)
   - [Acessar avaliação](#acessar-avaliação)
@@ -442,7 +442,7 @@ Esse endpoint retorna as contas seguidas por uma determinada conta.
 | :---: | :--- |
 | `accountId` | Id da conta alvo. |
 
-## Registrar filme como assistido
+## Marcar filme como assistido
 
 ### Método HTTP
 
@@ -450,11 +450,11 @@ Esse endpoint retorna as contas seguidas por uma determinada conta.
 
 ### Caminho da URL
 
-`/accounts/{accountId}/movie-watched-records/`
+`/accounts/{accountId}/watched-movies`
 
 ### Descrição
 
-Esse endpoint registra que um filme foi assistido por uma determinada conta.
+Esse endpoint marca um filme como assistido.
 
 ### Parâmetros do caminho da URL
 
@@ -476,23 +476,21 @@ Esse endpoint registra que um filme foi assistido por uma determinada conta.
 
 #### Descrição
 
-O corpo da requisição deve conter um objeto JSON com as informações necessárias para criar o registro. Os membros do objeto JSON são descritos na tabela abaixo:
+O corpo da requisição deve conter um objeto JSON com as informações necessárias para marcar um filme como assistido. Os membros do objeto JSON são descritos na tabela abaixo:
 
 | Membro | Tipo | Opcional | Descrição |
 | :---: | :---: | :---: | :--- |
 | `movieId` | `...` | `não` | Id do filme que será marcado como assistido. |
-| `watchedAtDate` | `...` | `não` | Data em que o filme foi assistido. |
 
 #### Exemplos
 
 ```json
 {
-  "movieId": "112341234",
-  "watchedAtDate": "..."
+  "movieId": "112341234"
 }
 ```
 
-## Excluir registro de filme assistido
+## Desmarcar filme como assistido
 
 ### Método HTTP
 
@@ -500,11 +498,11 @@ O corpo da requisição deve conter um objeto JSON com as informações necessá
 
 ### Caminho da URL
 
-`/accounts/{accountId}/movie-watched-records/{movieId}`
+`/accounts/{accountId}/watched-movies/{movieId}`
 
 ### Descrição
 
-Esse endpoint exclui um registro de filme assistido.
+Esse endpoint desmarca um filme como assistido.
 
 ### Parâmetros do caminho da URL
 
@@ -519,56 +517,7 @@ Esse endpoint exclui um registro de filme assistido.
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
-## Editar registro de filme assistido
-
-### Método HTTP
-
-`PATCH`
-
-### Caminho da URL
-
-`/accounts/{accountId}/movie-watched-records/{movieId}`
-
-### Descrição
-
-Esse endpoint edita um registro de filme assistido.
-
-### Parâmetros do caminho da URL
-
-| Parâmetro | Descrição |
-| :---: | :--- |
-| `accountId` | Id da conta alvo. |
-| `movieId` | Id do filme assistido. |
-
-### Request Header
-
-| Campo | Opcional | Descrição |
-| :---: | :---: | :--- |
-| `authorization` | `não` | ... |
-
-### Request Body
-
-#### Content-Type
-
-`application/json`
-
-#### Descrição
-
-O corpo da requisição deve conter um objeto JSON com as novas informações para o registro. Os membros do objeto JSON são descritos na tabela abaixo:
-
-| Membro | Tipo | Opcional | Descrição |
-| :---: | :---: | :---: | :--- |
-| `watchedAtDate` | `...` | `não` | Nova data. |
-
-#### Exemplos
-
-```json
-{
-  "watchedAtDate": "..."
-}
-```
-
-## Acessar registros de filmes assistidos de uma conta
+## Acessar filmes assistidos por uma conta
 
 ### Método HTTP
 
@@ -576,11 +525,11 @@ O corpo da requisição deve conter um objeto JSON com as novas informações pa
 
 ### Caminho da URL
 
-`/accounts/{accountId}/movie-watched-records`
+`/accounts/{accountId}/watched-movies`
 
 ### Descrição
 
-Esse endpoint retorna os registros de filmes assistidos de uma conta.
+Esse endpoint retorna os filmes assistidos por uma conta.
 
 ### Parâmetros do caminho da URL
 
@@ -1104,6 +1053,26 @@ Esse endpoint retorna as informações de um determinado filme.
 ### Descrição
 
 Esse endpoint retorna o cartaz de um determinado filme.
+
+### Parâmetros do caminho da URL
+
+| Parâmetro | Descrição |
+| :---: | :--- |
+| `movieId` | Id do filme. |
+
+## Acessar contas que assistiram um filme
+
+### Método HTTP
+
+`GET`
+
+### Caminho da URL
+
+`/movies/{movieId}/watcher-accounts`
+
+### Descrição
+
+Esse endpoint retorna as contas que marcaram o filme selecionado como assistido.
 
 ### Parâmetros do caminho da URL
 
