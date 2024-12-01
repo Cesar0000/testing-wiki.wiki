@@ -16,14 +16,15 @@ Todos os endpoints implementados nesse projeto são descritos em detalhes neste 
   - [Deixar de seguir conta](#deixar-de-seguir-conta)
   - [Acessar contas seguidas por uma conta](#acessar-contas-seguidas-por-uma-conta)
   - [Acessar seguidores de uma conta](#acessar-seguidores-de-uma-conta)
-  - [Marcar filme como assistido](#marcar-filme-como-assistido)
-  - [Desmarcar filme como assistido](#desmarcar-filme-como-assistido)
-  - [Acessar filmes assistidos por uma conta](#acessar-filmes-assistidos-por-uma-conta)
-- [Watchlist](#watchlist)
-  - [Adicionar filme à watchlist](#adicionar-filme-à-watchlist)
-  - [Remover filme da watchlist](#remover-filme-da-watchlist)
-  - [Acessar filmes da watchlist](#acessar-filmes-da-watchlist)
-- [Lista de filmes](#listas-de-filmes)
+  - [Registrar filme como assistido](#registrar-filme-como-assistido)
+  - [Excluir registro de filme assistido](#excluir-registro-de-filme-assistido)
+  - [Editar registro de filme assistido](#editar-registro-de-filme-assistido)
+  - [Acessar registros de filmes assistidos de uma conta](#acessar-registros-de-filmes-assistidos-de-uma-conta)
+- [Watchlists](#watchlists)
+  - [Adicionar entrada à watchlist de uma conta](#adicionar-entrada-à-watchlist-de-uma-conta)
+  - [Remover entrada da watchlist de uma conta](#remover-entrada-da-watchlist-de-uma-conta)
+  - [Buscar entradas de watchlists](#buscar-entradas-de-watchlists)
+- [Listas de filmes](#listas-de-filmes)
   - [Criar lista de filmes](#criar-lista-de-filmes)
   - [Acessar informações de uma lista de filmes](#acessar-informações-de-uma-lista-de-filmes)
   - [Editar informações de uma lista de filmes](#editar-informações-de-uma-lista-de-filmes)
@@ -43,8 +44,6 @@ Todos os endpoints implementados nesse projeto são descritos em detalhes neste 
   - [Editar avaliação](#editar-avaliação)
   - [Excluir avaliação de um filme](#excluir-avaliação-de-um-filme)
   - [Buscar avaliações](#buscar-avaliações)
-  - [Acessar quem pode comentar em uma lista de filmes](#acessar-quem-pode-comentar-em-uma-lista-de-filmes)
-  - [Editar quem pode comentar em uma lista de filmes](#editar-quem-pode-comentar-em-uma-lista-de-filmes)
 - [Curtidas](#curtidas)
   - [Curtir avaliação](#curtir-avaliação)
   - [Deixar de curtir avaliação](#deixar-de-curtir-avaliação)
@@ -93,7 +92,7 @@ Nesta seção...
 
 ### Descrição
 
-Esse endpoint cria uma nova conta na aplicação e retorna o id da conta criada. Novos usuários são registrados através desse endpoint.
+Esse endpoint cria uma nova conta e retorna o id da conta criada.
 
 ### Request Body
 
@@ -107,21 +106,15 @@ O corpo da requisição deve conter um objeto JSON com as informações necessá
 
 | Membro | Tipo | Opcional | Descrição |
 | :---: | :---: | :---: | :--- |
-| `username` | `string` | `não` | Username da nova conta. O username não pode ser a string vazia. |
-| `email` | `string` | `não` | Endereço de e-mail da nova conta. O endereço de e-mail deve ser válido. |
-| `password` | `string` | `não` | Senha da nova conta. A senha deve atender aos critérios descritos abaixo. |
-| `givenName` | `string` | `sim` | Nome próprio do usuário. |
-| `familyName` | `string` | `sim` | Sobrenome do usuário. |
-| `bio` | `string` | `sim` | Biografia do usuário. |
-| `favoriteMovies` | `array` de elementos `` | `sim` | Lista de filmes favoritos do usuário. A lista de filmes favoritos deve atender aos critérios descritos abaixo. |
+| `username` | `string` | `não` | Username da nova conta. |
+| `email` | `string` | `não` | Endereço de e-mail da nova conta. |
+| `password` | `string` | `não` | Senha da nova conta. |
+| `name` | `string` | `sim` | Nome exibido nos lugares onde a conta é mencionada. Se não for definido o username será usado. |
+| `bio` | `string` | `sim` | Biografia da conta. |
 
-Restrições:
-
-`password` não pode ser a string vazia e precisa satisfazer os seguintes critérios:
+`password` precisa satisfazer os seguintes critérios:
 - Primeiro critério
 - Segundo critério
-
-`favoriteMovies` ...
 
 #### Exemplos
 
@@ -130,10 +123,8 @@ Restrições:
   "username": "cthulhu002",
   "email": "exemplo@gmail.com",
   "password": "4h8d2l0g",
-  "givenName": "Júlio",
-  "familyName": "",
-  "bio": "Estudante de engenharia\n24 anos",
-  "favoriteMovies": [1234213, 13412, 123412]
+  "name": "Júlio",
+  "bio": "Estudante de engenharia\n24 anos"
 }
 ```
 
@@ -247,17 +238,14 @@ O corpo da requisição deve conter um objeto JSON com os novos valores para as 
 
 | Membro | Tipo | Opcional | Descrição |
 | :---: | :---: | :---: | :--- |
-| `email` | `string` | `sim` | Novo endereço de e-mail. O endereço de e-mail deve ser válido. |
-| `givenName` | `string` | `sim` | Novo nome próprio. |
-| `familyName` | `string` | `sim` | Novo sobrenome. |
+| `email` | `string` | `sim` | Novo endereço de e-mail. |
+| `name` | `string` | `sim` | Novo nome. |
 | `bio` | `string` | `sim` | Nova bio. |
-| `favoriteMovies` | `array` de elementos `` | `sim` | Nova lista de filmes favoritos. A lista de filmes favoritos deve atender aos critérios descritos em [Criar conta](#criar-conta). |
 
 #### Exemplos
 
 ```json
 {
-  "familyName": "Leal",
   "bio": "Estudante de engenharia\n24 anos\nCasado"
 }
 ```
@@ -265,7 +253,7 @@ O corpo da requisição deve conter um objeto JSON com os novos valores para as 
 ```json
 {
   "email": "new.email@gmail.com",
-  "favoriteMovies": [12345, 243455]
+  "name": "Júlio César"
 }
 ```
 
@@ -281,7 +269,7 @@ O corpo da requisição deve conter um objeto JSON com os novos valores para as 
 
 ### Descrição
 
-Esse endpoint retorna a lista de contas que correspondem a string de busca passada. `username` e `personalName` são os campos considerados durante a busca.
+Esse endpoint retorna as contas que correspondem a string de busca passada na query string. `username` e `name` são os campos das contas considerados durante a busca.
 
 ### Query String
 
@@ -328,7 +316,7 @@ O corpo da requisição deve conter um objeto JSON com a senha atual e a nova se
 | Membro | Tipo | Opcional | Descrição |
 | :---: | :---: | :---: | :--- |
 | `currentPassword` | `string` | `não` | Senha atual da conta. |
-| `newPassword` | `string` | `não` | Nova senha da conta. Deve satisfazer os critérios para senhas descrito em [Criar conta](#criar-conta). |
+| `newPassword` | `string` | `não` | Nova senha da conta. |
 
 #### Exemplos
 
@@ -347,11 +335,11 @@ O corpo da requisição deve conter um objeto JSON com a senha atual e a nova se
 
 ### Caminho da URL
 
-`/accounts/{accountId}/following`
+`/accounts/{accountId}/followed-accounts`
 
 ### Descrição
 
-Esse endpoint faz com que uma conta começe a seguir uma outra conta.
+Esse endpoint permite com que uma conta começe a seguir uma outra conta.
 
 ### Parâmetros do caminho da URL
 
@@ -395,11 +383,11 @@ O corpo da requisição deve conter um objeto JSON com o id da conta que será s
 
 ### Caminho da URL
 
-`/accounts/{accountId}/following/{followedAccountId}`
+`/accounts/{accountId}/followed-accounts/{followedAccountId}`
 
 #### Descrição
 
-Esse endpoint faz com que uma conta deixe de seguir uma outra conta.
+Esse endpoint permite com que uma conta deixe de seguir uma outra conta.
 
 ### Parâmetros do caminho da URL
 
@@ -422,11 +410,11 @@ Esse endpoint faz com que uma conta deixe de seguir uma outra conta.
 
 ### Caminho da URL
 
-`/accounts/{accountId}/following`
+`/accounts/{accountId}/followed-accounts`
 
 ### Descrição
 
-Esse endpoint retorna a lista de contas seguidas por uma determinada conta.
+Esse endpoint retorna as contas seguidas por uma determinada conta.
 
 ### Parâmetros do caminho da URL
 
@@ -446,7 +434,7 @@ Esse endpoint retorna a lista de contas seguidas por uma determinada conta.
 
 ### Descrição
 
-Esse endpoint retorna a lista de contas seguidas por uma determinada conta.
+Esse endpoint retorna as contas seguidas por uma determinada conta.
 
 ### Parâmetros do caminho da URL
 
@@ -454,7 +442,7 @@ Esse endpoint retorna a lista de contas seguidas por uma determinada conta.
 | :---: | :--- |
 | `accountId` | Id da conta alvo. |
 
-## Marcar filme como assistido
+## Registrar filme como assistido
 
 ### Método HTTP
 
@@ -462,11 +450,11 @@ Esse endpoint retorna a lista de contas seguidas por uma determinada conta.
 
 ### Caminho da URL
 
-`/accounts/{accountId}/watched-movies/`
+`/accounts/{accountId}/movie-watched-records/`
 
 ### Descrição
 
-Esse endpoint marca um filmes como assistido.
+Esse endpoint registra que um filme foi assistido por uma determinada conta.
 
 ### Parâmetros do caminho da URL
 
@@ -488,20 +476,23 @@ Esse endpoint marca um filmes como assistido.
 
 #### Descrição
 
-O corpo da requisição deve conter um objeto JSON com o id do filme que será marcado como assistido. Os membros do objeto JSON são descritos na tabela abaixo:
+O corpo da requisição deve conter um objeto JSON com as informações necessárias para criar o registro. Os membros do objeto JSON são descritos na tabela abaixo:
 
 | Membro | Tipo | Opcional | Descrição |
 | :---: | :---: | :---: | :--- |
 | `movieId` | `...` | `não` | Id do filme que será marcado como assistido. |
+| `watchedAtDate` | `...` | `não` | Data em que o filme foi assistido. |
 
 #### Exemplos
 
 ```json
 {
-  "movieId": "112341234"
+  "movieId": "112341234",
+  "watchedAtDate": "..."
 }
 ```
-## Desmarcar filme como assistido
+
+## Excluir registro de filme assistido
 
 ### Método HTTP
 
@@ -509,11 +500,11 @@ O corpo da requisição deve conter um objeto JSON com o id do filme que será m
 
 ### Caminho da URL
 
-`/accounts/{accountId}/watched-movies/{movieId}`
+`/accounts/{accountId}/movie-watched-records/{movieId}`
 
 ### Descrição
 
-Esse endpoint desmarca um filme como assistido.
+Esse endpoint exclui um registro de filme assistido.
 
 ### Parâmetros do caminho da URL
 
@@ -528,7 +519,56 @@ Esse endpoint desmarca um filme como assistido.
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
-## Acessar filmes assistidos por uma conta
+## Editar registro de filme assistido
+
+### Método HTTP
+
+`PATCH`
+
+### Caminho da URL
+
+`/accounts/{accountId}/movie-watched-records/{movieId}`
+
+### Descrição
+
+Esse endpoint edita um registro de filme assistido.
+
+### Parâmetros do caminho da URL
+
+| Parâmetro | Descrição |
+| :---: | :--- |
+| `accountId` | Id da conta alvo. |
+| `movieId` | Id do filme assistido. |
+
+### Request Header
+
+| Campo | Opcional | Descrição |
+| :---: | :---: | :--- |
+| `authorization` | `não` | ... |
+
+### Request Body
+
+#### Content-Type
+
+`application/json`
+
+#### Descrição
+
+O corpo da requisição deve conter um objeto JSON com as novas informações para o registro. Os membros do objeto JSON são descritos na tabela abaixo:
+
+| Membro | Tipo | Opcional | Descrição |
+| :---: | :---: | :---: | :--- |
+| `watchedAtDate` | `...` | `não` | Nova data. |
+
+#### Exemplos
+
+```json
+{
+  "watchedAtDate": "..."
+}
+```
+
+## Acessar registros de filmes assistidos de uma conta
 
 ### Método HTTP
 
@@ -536,11 +576,11 @@ Esse endpoint desmarca um filme como assistido.
 
 ### Caminho da URL
 
-`/accounts/{accountId}/watched-movies`
+`/accounts/{accountId}/movie-watched-records`
 
 ### Descrição
 
-Esse endpoint retorna a lista de filmes que foram marcados como assistidos por uma conta.
+Esse endpoint retorna os registros de filmes assistidos de uma conta.
 
 ### Parâmetros do caminho da URL
 
@@ -556,11 +596,11 @@ Esse endpoint retorna a lista de filmes que foram marcados como assistidos por u
 | `sortOrder` | Ordenação da lista. Possíveis valores: `cresc`, `desc`. `desc` é o valor padrão. |
 | `filter` | ... |
 
-# Watchlist
+# Watchlists
 
 Nesta seção...
 
-## Adicionar filme à watchlist
+## Adicionar entrada à watchlist de uma conta
 
 ### Método HTTP
 
@@ -568,17 +608,11 @@ Nesta seção...
 
 ### Caminho da URL
 
-`/accounts/{accountId}/watchlist`
+`/watchlist-entries`
 
 ### Descrição
 
-Esse endpoint adiciona um filme à watchlist da conta.
-
-### Parâmetros do caminho da URL
-
-| Parâmetro | Descrição |
-| :---: | :--- |
-| `accountId` | Id da conta alvo. |
+Esse endpoint adiciona uma entrada a watchlist de uma conta e retorna o id da nova entrada.
 
 ### Request Header
 
@@ -594,21 +628,23 @@ Esse endpoint adiciona um filme à watchlist da conta.
 
 #### Descrição
 
-O corpo da requisição deve conter um objeto JSON com o id do filme que será adicionado à watchlist. Os membros do objeto JSON são descritos na tabela abaixo:
+O corpo da requisição deve conter um objeto JSON com as informações necessárias para a criação da nova entrada. Os membros do objeto JSON são descritos na tabela abaixo:
 
 | Membro | Tipo | Opcional | Descrição |
 | :---: | :---: | :---: | :--- |
-| `movieId` | `...` | `não` | Id do filme que será adicionado à watchlist. |
+| `accountId` | `String` | `não` | Id da conta. |
+| `movieId` | `...` | `não` | Id do filme. |
 
 #### Exemplos
 
 ```json
 {
+  "accountId": "2l2jfof-alsdf-alasf-sadf",
   "movieId": "3412341234"
 }
 ```
 
-## Remover filme da watchlist
+## Remover entrada da watchlist de uma conta
 
 ### Método HTTP
 
@@ -616,18 +652,17 @@ O corpo da requisição deve conter um objeto JSON com o id do filme que será a
 
 ### Caminho da URL
 
-`/accounts/{accountId}/watchlist/{movieId}`
+`/watchlist-entries/{watchlistEntryId}`
 
 ### Descrição
 
-Esse endpoint remove um filme da watchlist da conta.
+Esse endpoint remove uma entrada da watchlist de uma conta.
 
 ### Parâmetros do caminho da URL
 
 | Parâmetro | Descrição |
 | :---: | :--- |
-| `accountId` | Id da conta alvo. |
-| `movieId` | Id do filme presente na watchlist. |
+| `watchlistEntryId` | Id da entrada alvo. |
 
 ### Request Header
 
@@ -635,7 +670,7 @@ Esse endpoint remove um filme da watchlist da conta.
 | :---: | :---: | :--- |
 | `authorization` | `não` | ... |
 
-## Acessar filmes da watchlist
+## Buscar entradas de watchlists
 
 ### Método HTTP
 
@@ -643,17 +678,18 @@ Esse endpoint remove um filme da watchlist da conta.
 
 ### Caminho da URL
 
-`/accounts/{accountId}/watchlist`
+`/watchlist-entries`
 
 ### Descrição
 
-Esse endpoint retorna a lista de filmes presentes na watchlist da conta.
+Esse endpoint retorna as entradas de watchlists correspondentes aos parâmetros passados na query string.
 
-### Parâmetros do caminho da URL
+### Query String
 
 | Parâmetro | Descrição |
-| :---: | :--- |
-| `accountId` | Id da conta alvo. |
+| :--- : | :--- |
+| `accountId` | Id da conta a qual as entradas devem pertencer. |
+| `movieId` | Id do filme que deve estar associado as entradas. |
 
 # Listas de filmes
 
@@ -671,7 +707,7 @@ Nesta seção...
 
 ### Descrição
 
-Esse endpoint cria uma nova lista de filmes.
+Esse endpoint cria uma nova lista de filmes e retorna o id da lista de filmes criada.
 
 ### Parâmetros do caminho da URL
 
@@ -698,10 +734,10 @@ O corpo da requisição deve conter um objeto JSON com as informações necessá
 | Membro | Tipo | Opcional | Descrição |
 | :---: | :---: | :---: | :--- |
 | `accountId` | `...` | `não` | Id da conta a qual a lista de filmes pertencerá. |
-| `name` | `string` | `não` | Nome da nova lista de filmes. O nome da nova lista não pode ser a string vazia. |
-| `description` | `string` | `sim` | Descrição da nova lista de filmes. |
-| `visibility` | `string` | `sim` | Visibilidade da nova lista de filmes. Valores permitidos: `"public"`, `"private"`. `"public"` é o valor padrão. |
-| `isRanked` | `boolean` | `sim` | Define se a lista representa um ranking de filmes. `false` é o valor padrão. |
+| `name` | `string` | `não` | Nome da lista de filmes. |
+| `description` | `string` | `sim` | Descrição da lista de filmes. |
+| `visibility` | `string` | `sim` | Visibilidade da lista de filmes. Valores permitidos: `"public"`, `"private"`. `"public"` é o valor padrão. |
+| `rankabiltiy` | `boolean` | `sim` | Define se a lista representa um ranking de filmes ou não. `false` é o valor padrão. |
 
 #### Exemplos
 
@@ -711,7 +747,7 @@ O corpo da requisição deve conter um objeto JSON com as informações necessá
   "name": "Filmes de terror favoritos",
   "description": "Lista com os meus filmes de terror favoritos",
   "visibility": "public",
-  "isRanked": true
+  "rankability": true
 }
 ```
 
@@ -782,7 +818,7 @@ O corpo da requisição deve conter um objeto JSON com os novos valores para a l
 | `name` | `string` | `sim` | Novo nome da lista de filmes. O novo nome da lista não pode ser a string vazia. |
 | `description` | `string` | `sim` | Nova descrição da lista de filmes. |
 | `visibility` | `string` | `sim` | Nova visibilidade da lista de filmes. Valores permitidos: `"public"`, `"private"`. |
-| `isRanked` | `boolean` | `sim` | Novo valor para o atributo `isRanked` da lista de filmes. |
+| `rankability` | `boolean` | `sim` | Novo valor para o atributo. |
 
 #### Exemplos
 
@@ -796,7 +832,7 @@ O corpo da requisição deve conter um objeto JSON com os novos valores para a l
 ```json
 {
   "name": "Meus filmes de terror favoritos",
-  "isRanked": false
+  "rankability": false
 }
 ```
 
@@ -838,7 +874,7 @@ Esse endpoint exclui uma lista de filmes.
 
 ### Descrição
 
-Esse endpoint retorna as listas de filmes públicas correspondentes aos parâmetros passados na query string. Se um token de autorização for passada as listas privadas da conta associada ao token passado também serão retornadas.
+Esse endpoint retorna as listas de filmes públicas correspondentes aos parâmetros passados na query string. Se um token de autorização for passado as listas privadas da conta associada ao token passado também podem ser retornadas.
 
 ### Query String
 
@@ -865,7 +901,7 @@ Esse endpoint retorna as listas de filmes públicas correspondentes aos parâmet
 
 ### Descrição
 
-Esse endpoint adiciona uma entrada a uma lista de filmes.
+Esse endpoint adiciona uma entrada a uma lista de filmes e retorna o id da nova entrada criada.
 
 ### Parâmetros do caminho da URL
 
@@ -913,7 +949,7 @@ O corpo da requisição deve conter um objeto JSON com as informações da nova 
 
 ### Caminho da URL
 
-`/movie-lists/{movieListId}/entries/{movieId}`
+`/movie-lists/{movieListId}/entries/{movieListEntryId}`
 
 ### Descrição
 
@@ -924,7 +960,7 @@ Esse endpoint exclui uma entrada de uma lista de filmes.
 | Parâmetro | Descrição |
 | :---: | :--- |
 | `movieListId` | Id da lista de filmes alvo. |
-| `movieId` | Id do filme associado á entrada. |
+| `movieListEntryId` | Id da entrada da lista de filmes. |
 
 ### Request Header
 
@@ -940,7 +976,7 @@ Esse endpoint exclui uma entrada de uma lista de filmes.
 
 ### Caminho da URL
 
-`/movie-lists/{movieListId}/entries/{movieId}`
+`/movie-lists/{movieListId}/entries/{movieListEntryId}`
 
 ### Descrição
 
@@ -951,7 +987,7 @@ Esse endpoint modifica uma entrada de uma lista de filmes.
 | Parâmetro | Descrição |
 | :---: | :--- |
 | `movieListId` | Id da lista de filmes alvo. |
-| `movieId` | Id do filme associado á entrada. |
+| `movieListEntryId` | Id da entrada da lista de filmes. |
 
 ### Request Header
 
@@ -972,7 +1008,7 @@ O corpo da requisição deve conter um objeto JSON com os novos valores para a e
 | Membro | Tipo | Opcional | Descrição |
 | :---: | :---: | :---: | :--- |
 | `description` | `string` | `sim` | Nova descrição da entrada da lista de filmes. |
-| `position` | `number` | `sim` | Nova posição da entrada da lista de filmes. Deve obedecer os mesmos critérios usados em [Adicionar entrada a uma lista de filmes](#adicionar-entrada-a-uma-lista-de-filmes). |
+| `position` | `number` | `sim` | Nova posição da entrada da lista de filmes. |
 
 #### Exemplos
 
@@ -1091,7 +1127,7 @@ Nesta seção...
 
 ### Descrição
 
-Esse endpoint permite com que uma conta avalie um determinado filme.
+Esse endpoint cria uma avaliação para um filme e retorna o id da avaliação criada.
 
 ### Request Header
 
@@ -1115,7 +1151,7 @@ O corpo da requisição deve conter um objeto JSON com as informações necessá
 | `movieId` | `...` | `não` | Id do filme que será avaliado. |
 | `content` | `string` | `não` | Conteúdo da avaliação. |
 | `rating` | `number` | `não` | Nota para o filme. Deve ser um inteiro no intervalo [1, 10]. 1 significa metade de uma estrela, enquanto 10 significa 5 estrelas. |
-| `allowCommentsFrom` | `string` | `sim` | Define quais contas têm permissão para comentar na avaliação. Possíveis valores: `"anyone"`, `"friends"`, `"you"`. `"anyone"` é o valor padrão e `"friends"` permite apenas que contas seguidas comentem na avaliação. |
+| `commentability` | `string` | `sim` | Define quais contas têm permissão para comentar na avaliação. Possíveis valores: `"anyone"`, `"friends"`, `"owner"`. `"anyone"` é o valor padrão. `"friends"` permite apenas que contas seguidas comentem na avaliação. `"owner"` permite apenas que a conta que criou a review comente. |
 
 #### Exemplos
 
@@ -1125,7 +1161,7 @@ O corpo da requisição deve conter um objeto JSON com as informações necessá
   "movieId": "...",
   "content": "Review do filme",
   "rating": 5,
-  "allowCommentsFrom": "friends"
+  "commentability": "friends"
 }
 ```
 
@@ -1141,7 +1177,7 @@ O corpo da requisição deve conter um objeto JSON com as informações necessá
 
 ### Descrição
 
-Esse endpoint retorna uma determinada avaliação.
+Esse endpoint retorna a avaliação selecionada.
 
 ### Parâmetros do caminho da URL
 
@@ -1161,7 +1197,7 @@ Esse endpoint retorna uma determinada avaliação.
 
 ### Descrição
 
-Esse endpoint modifica uma avaliação.
+Esse endpoint modifica a avaliação selecionada.
 
 ### Parâmetros do caminho da URL
 
@@ -1188,7 +1224,8 @@ O corpo da requisição deve conter um objeto JSON com os novos valores para a a
 | Membro | Tipo | Opcional | Descrição |
 | :---: | :---: | :---: | :--- |
 | `content` | `string` | `sim` | Novo conteúdo da avaliação. |
-| `rating` | `number` | `sim` | Nova nota para o filme. Deve obedecer os mesmos critérios que em [Avaliar filme](#avaliar-filme). |
+| `rating` | `number` | `sim` | Nova nota para o filme. |
+| `commentability` | `string` | `sim` | Novo valor para o atributo. |
 
 #### Exemplos
 
@@ -1196,6 +1233,12 @@ O corpo da requisição deve conter um objeto JSON com os novos valores para a a
 {
   "content": "Nova review do filme",
   "rating": 6
+}
+```
+
+```json
+{
+  "commentability": "owner"
 }
 ```
 
@@ -1330,7 +1373,7 @@ Nesta seção...
 
 ### Descrição
 
-Esse endpoint permite com que uma conta curta uma avaliação.
+Esse endpoint permite com que uma conta curta uma avaliação de um filme.
 
 ### Request Header
 
@@ -1346,7 +1389,7 @@ Esse endpoint permite com que uma conta curta uma avaliação.
 
 #### Descrição
 
-O corpo da requisição deve conter um objeto JSON com as informações necessárias para registrar a curtida. Os membros do objeto JSON são descritos na tabela abaixo:
+O corpo da requisição deve conter um objeto JSON com as informações necessárias para a avaliação ser curtida. Os membros do objeto JSON são descritos na tabela abaixo:
 
 | Membro | Tipo | Opcional | Descrição |
 | :---: | :---: | :---: | :--- |
@@ -1370,18 +1413,17 @@ O corpo da requisição deve conter um objeto JSON com as informações necessá
 
 ### Caminho da URL
 
-`/likes/review-likes/{accountId}/{reviewId}`
+`/likes/review-likes/{reviewLikeId}`
 
 ### Descrição
 
-Esse endpoint permite com que uma conta deixe de curtir uma avaliação.
+Esse endpoint permite com que uma conta deixe de curtir uma avaliação de um filme.
 
 ### Parâmetros do caminho da URL
 
 | Parâmetro | Descrição |
 | :---: | :--- |
-| `accountId` | Id da conta que curtiu a avaliação. |
-| `reviewId` | Id da avaliação que foi curtida. |
+| `reviewLikeId` | Id da curtida. |
 
 ### Request Header
 
@@ -1401,7 +1443,7 @@ Esse endpoint permite com que uma conta deixe de curtir uma avaliação.
 
 ### Descrição
 
-Esse endpoint retorna as curtidas em avaliações correspondentes aos parâmetros passados na query string.
+Esse endpoint retorna as curtidas em avaliações de filmes correspondentes aos parâmetros passados na query string.
 
 ### Query String
 
@@ -1438,7 +1480,7 @@ Esse endpoint permite com que uma conta curta um filme.
 
 #### Descrição
 
-O corpo da requisição deve conter um objeto JSON com as informações necessárias para registrar a curtida. Os membros do objeto JSON são descritos na tabela abaixo:
+O corpo da requisição deve conter um objeto JSON com as informações necessárias para o filme ser curtido. Os membros do objeto JSON são descritos na tabela abaixo:
 
 | Membro | Tipo | Opcional | Descrição |
 | :---: | :---: | :---: | :--- |
@@ -1462,7 +1504,7 @@ O corpo da requisição deve conter um objeto JSON com as informações necessá
 
 ### Caminho da URL
 
-`/likes/movie-likes/{accountId}/{movieId}`
+`/likes/movie-likes/{movieLikeId}`
 
 ### Descrição
 
@@ -1472,8 +1514,7 @@ Esse endpoint permite com que uma conta deixe de curtir um filme.
 
 | Parâmetro | Descrição |
 | :---: | :--- |
-| `accountId` | Id da conta que curtiu o filme. |
-| `movieId` | Id do filme que foi curtido. |
+| `movieLikeId` | Id da curtida. |
 
 ### Request Header
 
@@ -1530,7 +1571,7 @@ Esse endpoint permite com que uma conta curta uma lista de filmes.
 
 #### Descrição
 
-O corpo da requisição deve conter um objeto JSON com as informações necessárias para registrar a curtida. Os membros do objeto JSON são descritos na tabela abaixo:
+O corpo da requisição deve conter um objeto JSON com as informações necessárias para a lista de filmes ser curtida. Os membros do objeto JSON são descritos na tabela abaixo:
 
 | Membro | Tipo | Opcional | Descrição |
 | :---: | :---: | :---: | :--- |
@@ -1554,7 +1595,7 @@ O corpo da requisição deve conter um objeto JSON com as informações necessá
 
 ### Caminho da URL
 
-`/likes/movie-list-likes/{accountId}/{movieListId}`
+`/likes/movie-list-likes/{movieListLikeId}`
 
 ### Descrição
 
@@ -1564,8 +1605,7 @@ Esse endpoint permite com que uma conta deixe de curtir uma lista de filmes.
 
 | Parâmetro | Descrição |
 | :---: | :--- |
-| `accountId` | Id da conta que curtiu a lista de filmes. |
-| `movieListId` | Id da lista de filmes que foi curtida. |
+| `movieListLikeId` | Id da curtida. |
 
 ### Request Header
 
@@ -1626,13 +1666,13 @@ Esse endpoint adiciona um comentário a uma avaliação.
 
 #### Descrição
 
-O corpo da requisição deve conter um objeto JSON com as informações necessárias para registrar o comentário. Os membros do objeto JSON são descritos na tabela abaixo:
+O corpo da requisição deve conter um objeto JSON com as informações necessárias para criar o comentário. Os membros do objeto JSON são descritos na tabela abaixo:
 
 | Membro | Tipo | Opcional | Descrição |
 | :---: | :---: | :---: | :--- |
 | `accountId` | `...` | `não` | Id da conta a qual o comentário pertencerá. |
 | `reviewId` | `...` | `não` | Id da avaliação a qual o comentário será adicionado. |
-| `content` | `...` | `não` | Conteúdo do comentário. A string vazia não é permitida. |
+| `content` | `...` | `não` | Conteúdo do comentário. |
 
 #### Exemplos
 
@@ -1674,7 +1714,7 @@ Esse endpoint remove um comentário de uma avaliação.
 
 ### Método HTTP
 
-`PUT`
+`PATCH`
 
 ### Caminho da URL
 
@@ -1751,7 +1791,7 @@ Nesta seção...
 
 ### Caminho da URL
 
-`accounts/{accountId}/activity/own`
+`accounts/{accountId}/activities/own`
 
 ### Descrição
 
@@ -1779,7 +1819,7 @@ Esse endpoint permite obter o histórico de ações de uma conta.
 
 ### Caminho da URL
 
-`accounts/{accountId}/activity/friends`
+`accounts/{accountId}/activities/friends`
 
 ### Descrição
 
@@ -1805,7 +1845,7 @@ Esse endpoint permite obter o histórico de ações das contas seguidas por uma 
 
 ### Caminho da URL
 
-`accounts/{accountId}/activity/incoming`
+`accounts/{accountId}/activities/incoming`
 
 ### Descrição
 
